@@ -1,0 +1,17 @@
+codex found at read 1 broken false
+codex found at read 2 broken false
+codex found at read 3 broken false
+codex found at read 2 broken false
+codex found at read 4 broken false
+codex found at read 1 broken false
+codex found at read 3 broken false
+codex found at read 1 broken false
+codex found at read 3 broken false
+codex found at read 4 broken false
+codex found at read 1 broken false
+codex found at read 2 broken false
+codex found at read 4 broken false
+codex found at read 2 broken false
+codex found at read 3 broken false
+codex found at read 4 broken false
+done

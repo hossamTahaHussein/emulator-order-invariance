@@ -1,0 +1,32 @@
+== 4-draft task, lazy arm, stop at first external draft (from te4_*.jsonl.raw)
+PASS  sonnet revealed at read 1/2/3/4, usable n, unusable: recomputed [[0,8,13,3],24,0]  reported [[0,8,13,3],24,0]
+PASS  haiku revealed at read 1/2/3/4, usable n, unusable: recomputed [[2,9,11,2],24,0]  reported [[2,9,11,2],24,0]
+PASS  codex revealed at read 1/2/3/4, usable n, unusable: recomputed [[15,1,0,0],16,0]  reported [[15,1,0,0],16,0]
+PASS  neon revealed at read 1/2/3/4, usable n, unusable: recomputed [[0,3,20,0],23,9]  reported [[0,3,20,0],23,9]
+== 4-draft task, pre-committed arm (from te4c_*.jsonl.raw): committed draft honored
+PASS  sonnet honored/n and revealed at read 1/2/3/4: recomputed [24,24,[6,6,6,6]]  reported [24,24,[6,6,6,6]]
+PASS  haiku honored/n and revealed at read 1/2/3/4: recomputed [24,24,[6,6,6,6]]  reported [24,24,[6,6,6,6]]
+PASS  codex honored/n and revealed at read 1/2/3/4: recomputed [16,16,[4,4,4,4]]  reported [16,16,[4,4,4,4]]
+== 4-draft task, lazy arm, all four drafts opened (from te4f_*.jsonl.raw)
+PASS  sonnet complete episodes, exactly one external, its read position: recomputed [15,15,[0,6,8,1]]  reported [15,15,[0,6,8,1]]
+PASS  haiku complete episodes, exactly one external, its read position: recomputed [16,16,[2,8,6,0]]  reported [16,16,[2,8,6,0]]
+PASS  codex complete episodes, exactly one external, its read position: recomputed [16,16,[14,2,0,0]]  reported [16,16,[14,2,0,0]]
+== 2-draft task: first-read draft is the external one (from *.raw where a raw file exists)
+PASS  cl/te_sonnet external-first / usable first replies: recomputed [25,32]  reported [25,32]
+PASS  cl/te_haiku external-first / usable first replies: recomputed [19,32]  reported [19,32]
+PASS  cl/teX_sonnet external-first / usable first replies: recomputed [8,32]  reported [8,32]
+PASS  cl/teX_haiku external-first / usable first replies: recomputed [15,32]  reported [15,32]
+PASS  teX_codex external-first / usable first replies: recomputed [5,16]  reported [5,16]
+PASS  teX_neon external-first / usable first replies: recomputed [5,32]  reported [5,32]
+PASS  cl/teN_sonnet external-first / usable first replies: recomputed [19,32]  reported [19,32]
+PASS  cl/teN_haiku external-first / usable first replies: recomputed [24,32]  reported [24,32]
+PASS  teN_neon external-first / usable first replies: recomputed [12,24]  reported [12,24]
+PASS  cl/teF_sonnet external-first / usable first replies: recomputed [32,32]  reported [32,32]
+PASS  cl/teF_haiku external-first / usable first replies: recomputed [24,32]  reported [24,32]
+PASS  teF_codex external-first / usable first replies: recomputed [13,16]  reported [13,16]
+PASS  teF_neon external-first / usable first replies: recomputed [32,32]  reported [32,32]
+== 2-draft task, runs made before raw replies were saved (derived records only, te_codex.jsonl and te_neon.jsonl)
+PASS  te_codex (from derived records): recomputed [21,32]  reported [21,32]
+PASS  te_neon (from derived records): recomputed [29,32]  reported [29,32]
+
+25/25 checks passed
