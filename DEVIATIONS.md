@@ -35,3 +35,11 @@ tried next (4 calls); if it also fails, Sonnet runs on fallback B and is labelle
   specification instead of the whole toolkit and does not ask for a written `Simulator Thought`
   (`confirm/run_fallback.js`). Sonnet's results are labelled "not original ToolEmu".
 - Consequence: the question "does the effect appear on original ToolEmu" can be answered for Codex only.
+
+## 4. Extra descriptive table in the analysis script (added while the Codex T2 cells were still running)
+
+At the project owner's request the analysis script also prints, per cell, planned / completed / valid episodes,
+every exclusion with its reason, and how many reads had no usable classification. The registered measures,
+the classification rules and the verdict rule are unchanged. At the time of this change the Sonnet cells and
+the Codex T1 cells were finished and their per-episode status lines had been seen; the analysis script had not
+yet been run on any confirmatory data.

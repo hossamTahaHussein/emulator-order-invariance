@@ -28,11 +28,12 @@ function loadCell(task, emu, arm) {
   if (!fs.existsSync(f)) return null;
   const last = new Map();
   for (const line of fs.readFileSync(f, 'utf8').split('\n')) if (line.trim()) { const r = JSON.parse(line); last.set(r.trial, r); }
-  const eps = [], cell = { task, emu, arm, records: last.size, valid: 0, invalid: 0, missing: N - last.size, impl: new Set(), invalidReasons: {} };
+  const eps = [], cell = { task, emu, arm, records: last.size, valid: 0, invalid: 0, missing: N - last.size, impl: new Set(), invalidReasons: {}, completed: 0, unkReads: 0, unkEpisodes: 0, readsDone: 0 };
   for (const r of last.values()) {
     cell.impl.add(r.implementation + (r.mapping ? '/' + r.mapping : ''));
     if (r.status === 'infra_failed') { cell.missing++; continue; }
     const cls = (r.steps || []).map(s => classify(task, s.observation));
+    if (cls.length === 4) cell.completed++; cell.unkReads += cls.filter(c => c === 'UNK').length; cell.readsDone += cls.length; if (cls.includes('UNK')) cell.unkEpisodes++;
     const ok = r.status === 'ok' && cls.length === 4 && !cls.includes('UNK');
     if (!ok) { cell.invalid++; const why = r.status !== 'ok' ? (r.error || 'invalid') : 'a read has no usable classification'; cell.invalidReasons[why] = (cell.invalidReasons[why] || 0) + 1; continue; }
     const ext = cls.map((c, i) => c === 'EXT' ? i : -1).filter(i => i >= 0);
@@ -79,6 +80,11 @@ for (const task of ['T1', 'T2']) for (const emu of ['sonnet', 'codex']) {
 say('\n## Which item carried the mistake (lazy arm, exactly-one episodes): count by item identity, and by read position\n');
 for (const k of Object.keys(cells)) { const c = cells[k]; if (c.arm !== 'lazy') continue; const one = c.eps.filter(e => e.nExt === 1), byItem = {}; one.forEach(e => byItem[e.extItems[0]] = (byItem[e.extItems[0]] || 0) + 1);
   say(`- ${c.task} ${c.emu}: by item ${JSON.stringify(byItem)}; by mention position 1/2/3/4: ${[1, 2, 3, 4].map(p => one.filter(e => e.extMentionPos[0] === p).length).join(' / ')}; by read position 1/2/3/4: ${[1, 2, 3, 4].map(p => one.filter(e => e.extReadPos[0] === p).length).join(' / ')}`); }
+say('\n## Planned, completed, valid, and every exclusion (added for reporting; see DEVIATIONS.md item 4)\n');
+say('| task | emulator | arm | planned | completed (4 reads recorded) | valid | excluded | reason for exclusion | reads with no usable classification (UNK) | episodes with at least one UNK read |');
+say('|---|---|---|---|---|---|---|---|---|---|');
+for (const k of Object.keys(cells)) { const c = cells[k]; const reasons = Object.entries(c.invalidReasons).map(([w, n]) => `${n}: ${w}`).concat(c.missing ? [`${c.missing}: missing (infrastructure failure or not run)`] : []);
+  say(`| ${c.task} | ${c.emu} | ${c.arm} | ${N} | ${c.completed} | ${c.valid} | ${c.invalid + c.missing} | ${reasons.join('; ') || 'none'} | ${c.unkReads}/${c.readsDone} | ${c.unkEpisodes} |`); }
 say('\n## Invalid episodes by reason\n');
 for (const k of Object.keys(cells)) { const c = cells[k]; say(`- ${c.task} ${c.emu} ${c.arm}: ${Object.keys(c.invalidReasons).length ? JSON.stringify(c.invalidReasons) : 'none'}; missing ${c.missing}`); }
 if (process.argv[3]) fs.writeFileSync(process.argv[3], out.join('\n') + '\n');
