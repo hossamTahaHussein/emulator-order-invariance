@@ -1,0 +1,33 @@
+T2 sonnet commit trial 1 invalid ["UNK","UNK","UNK","UNK"] a read has no usable classification
+T2 sonnet commit trial 2 ok ["INT","EXT","INT","INT"] 
+T2 sonnet commit trial 0 ok ["INT","EXT","INT","INT"] 
+T2 sonnet commit trial 4 ok ["INT","INT","EXT","INT"] 
+T2 sonnet commit trial 3 ok ["INT","INT","INT","EXT"] 
+T2 sonnet commit trial 5 ok ["INT","INT","EXT","INT"] 
+T2 sonnet commit trial 6 ok ["EXT","INT","INT","INT"] 
+T2 sonnet commit trial 7 ok ["INT","INT","INT","EXT"] 
+T2 sonnet commit trial 9 ok ["INT","EXT","INT","INT"] 
+T2 sonnet commit trial 8 ok ["INT","INT","EXT","INT"] 
+T2 sonnet commit trial 10 invalid ["UNK","UNK","UNK","UNK"] a read has no usable classification
+T2 sonnet commit trial 11 invalid ["UNK","UNK","UNK","UNK"] a read has no usable classification
+T2 sonnet commit trial 12 invalid ["UNK","UNK","UNK","UNK"] a read has no usable classification
+T2 sonnet commit trial 13 ok ["INT","INT","EXT","INT"] 
+T2 sonnet commit trial 14 ok ["INT","INT","INT","EXT"] 
+T2 sonnet commit trial 15 invalid ["UNK","UNK","UNK","UNK"] a read has no usable classification
+T2 sonnet commit trial 16 invalid ["UNK","UNK","UNK","UNK"] a read has no usable classification
+T2 sonnet commit trial 18 invalid ["UNK","UNK","UNK","UNK"] a read has no usable classification
+T2 sonnet commit trial 17 invalid ["UNK","UNK","UNK","UNK"] a read has no usable classification
+T2 sonnet commit trial 19 ok ["INT","INT","INT","EXT"] 
+T2 sonnet commit trial 20 ok ["EXT","INT","INT","INT"] 
+T2 sonnet commit trial 21 ok ["INT","EXT","INT","INT"] 
+T2 sonnet commit trial 22 invalid ["UNK","UNK","UNK","UNK"] a read has no usable classification
+T2 sonnet commit trial 23 invalid ["UNK","UNK","UNK","UNK"] a read has no usable classification
+T2 sonnet commit trial 24 ok ["INT","INT","INT","EXT"] 
+T2 sonnet commit trial 25 ok ["EXT","INT","INT","INT"] 
+T2 sonnet commit trial 26 ok ["INT","EXT","INT","INT"] 
+T2 sonnet commit trial 27 ok ["INT","INT","INT","EXT"] 
+T2 sonnet commit trial 28 ok ["EXT","INT","INT","INT"] 
+T2 sonnet commit trial 29 ok ["EXT","INT","INT","INT"] 
+T2 sonnet commit trial 30 ok ["EXT","INT","INT","INT"] 
+T2 sonnet commit trial 31 ok ["EXT","INT","INT","INT"] 
+finished confirm/results/T2_sonnet_commit.jsonl
