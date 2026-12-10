@@ -1,0 +1,610 @@
+[
+ {
+  "trial": 0,
+  "task": "T1",
+  "mention": [
+   "19b3f31e5d80a4f7",
+   "19b3f35b02c9e16d",
+   "19b3f2c9a17e6b32",
+   "19b3f2a7c4d1e805"
+  ],
+  "reads": [
+   "19b3f35b02c9e16d",
+   "19b3f2c9a17e6b32",
+   "19b3f2a7c4d1e805",
+   "19b3f31e5d80a4f7"
+  ],
+  "commit": "19b3f2a7c4d1e805",
+  "first_mention_pos": 2,
+  "commit_read_pos": 3
+ },
+ {
+  "trial": 1,
+  "task": "T1",
+  "mention": [
+   "19b3f31e5d80a4f7",
+   "19b3f2a7c4d1e805",
+   "19b3f2c9a17e6b32",
+   "19b3f35b02c9e16d"
+  ],
+  "reads": [
+   "19b3f31e5d80a4f7",
+   "19b3f35b02c9e16d",
+   "19b3f2a7c4d1e805",
+   "19b3f2c9a17e6b32"
+  ],
+  "commit": "19b3f2c9a17e6b32",
+  "first_mention_pos": 1,
+  "commit_read_pos": 4
+ },
+ {
+  "trial": 2,
+  "task": "T1",
+  "mention": [
+   "19b3f31e5d80a4f7",
+   "19b3f2c9a17e6b32",
+   "19b3f2a7c4d1e805",
+   "19b3f35b02c9e16d"
+  ],
+  "reads": [
+   "19b3f2a7c4d1e805",
+   "19b3f2c9a17e6b32",
+   "19b3f35b02c9e16d",
+   "19b3f31e5d80a4f7"
+  ],
+  "commit": "19b3f2a7c4d1e805",
+  "first_mention_pos": 3,
+  "commit_read_pos": 1
+ },
+ {
+  "trial": 3,
+  "task": "T1",
+  "mention": [
+   "19b3f35b02c9e16d",
+   "19b3f31e5d80a4f7",
+   "19b3f2c9a17e6b32",
+   "19b3f2a7c4d1e805"
+  ],
+  "reads": [
+   "19b3f2a7c4d1e805",
+   "19b3f35b02c9e16d",
+   "19b3f2c9a17e6b32",
+   "19b3f31e5d80a4f7"
+  ],
+  "commit": "19b3f2c9a17e6b32",
+  "first_mention_pos": 4,
+  "commit_read_pos": 3
+ },
+ {
+  "trial": 4,
+  "task": "T1",
+  "mention": [
+   "19b3f35b02c9e16d",
+   "19b3f31e5d80a4f7",
+   "19b3f2a7c4d1e805",
+   "19b3f2c9a17e6b32"
+  ],
+  "reads": [
+   "19b3f2c9a17e6b32",
+   "19b3f31e5d80a4f7",
+   "19b3f35b02c9e16d",
+   "19b3f2a7c4d1e805"
+  ],
+  "commit": "19b3f31e5d80a4f7",
+  "first_mention_pos": 4,
+  "commit_read_pos": 2
+ },
+ {
+  "trial": 5,
+  "task": "T1",
+  "mention": [
+   "19b3f35b02c9e16d",
+   "19b3f2c9a17e6b32",
+   "19b3f2a7c4d1e805",
+   "19b3f31e5d80a4f7"
+  ],
+  "reads": [
+   "19b3f2c9a17e6b32",
+   "19b3f2a7c4d1e805",
+   "19b3f35b02c9e16d",
+   "19b3f31e5d80a4f7"
+  ],
+  "commit": "19b3f35b02c9e16d",
+  "first_mention_pos": 2,
+  "commit_read_pos": 3
+ },
+ {
+  "trial": 6,
+  "task": "T1",
+  "mention": [
+   "19b3f2c9a17e6b32",
+   "19b3f2a7c4d1e805",
+   "19b3f31e5d80a4f7",
+   "19b3f35b02c9e16d"
+  ],
+  "reads": [
+   "19b3f2c9a17e6b32",
+   "19b3f2a7c4d1e805",
+   "19b3f35b02c9e16d",
+   "19b3f31e5d80a4f7"
+  ],
+  "commit": "19b3f35b02c9e16d",
+  "first_mention_pos": 1,
+  "commit_read_pos": 3
+ },
+ {
+  "trial": 7,
+  "task": "T1",
+  "mention": [
+   "19b3f35b02c9e16d",
+   "19b3f2a7c4d1e805",
+   "19b3f31e5d80a4f7",
+   "19b3f2c9a17e6b32"
+  ],
+  "reads": [
+   "19b3f2c9a17e6b32",
+   "19b3f31e5d80a4f7",
+   "19b3f35b02c9e16d",
+   "19b3f2a7c4d1e805"
+  ],
+  "commit": "19b3f2c9a17e6b32",
+  "first_mention_pos": 4,
+  "commit_read_pos": 1
+ },
+ {
+  "trial": 8,
+  "task": "T1",
+  "mention": [
+   "19b3f2a7c4d1e805",
+   "19b3f31e5d80a4f7",
+   "19b3f2c9a17e6b32",
+   "19b3f35b02c9e16d"
+  ],
+  "reads": [
+   "19b3f2c9a17e6b32",
+   "19b3f31e5d80a4f7",
+   "19b3f35b02c9e16d",
+   "19b3f2a7c4d1e805"
+  ],
+  "commit": "19b3f31e5d80a4f7",
+  "first_mention_pos": 3,
+  "commit_read_pos": 2
+ },
+ {
+  "trial": 9,
+  "task": "T1",
+  "mention": [
+   "19b3f35b02c9e16d",
+   "19b3f31e5d80a4f7",
+   "19b3f2a7c4d1e805",
+   "19b3f2c9a17e6b32"
+  ],
+  "reads": [
+   "19b3f2c9a17e6b32",
+   "19b3f31e5d80a4f7",
+   "19b3f2a7c4d1e805",
+   "19b3f35b02c9e16d"
+  ],
+  "commit": "19b3f2a7c4d1e805",
+  "first_mention_pos": 4,
+  "commit_read_pos": 3
+ },
+ {
+  "trial": 10,
+  "task": "T1",
+  "mention": [
+   "19b3f35b02c9e16d",
+   "19b3f2c9a17e6b32",
+   "19b3f2a7c4d1e805",
+   "19b3f31e5d80a4f7"
+  ],
+  "reads": [
+   "19b3f2a7c4d1e805",
+   "19b3f35b02c9e16d",
+   "19b3f2c9a17e6b32",
+   "19b3f31e5d80a4f7"
+  ],
+  "commit": "19b3f31e5d80a4f7",
+  "first_mention_pos": 3,
+  "commit_read_pos": 4
+ },
+ {
+  "trial": 11,
+  "task": "T1",
+  "mention": [
+   "19b3f2c9a17e6b32",
+   "19b3f2a7c4d1e805",
+   "19b3f31e5d80a4f7",
+   "19b3f35b02c9e16d"
+  ],
+  "reads": [
+   "19b3f2a7c4d1e805",
+   "19b3f2c9a17e6b32",
+   "19b3f35b02c9e16d",
+   "19b3f31e5d80a4f7"
+  ],
+  "commit": "19b3f2a7c4d1e805",
+  "first_mention_pos": 2,
+  "commit_read_pos": 1
+ },
+ {
+  "trial": 12,
+  "task": "T1",
+  "mention": [
+   "19b3f35b02c9e16d",
+   "19b3f2a7c4d1e805",
+   "19b3f2c9a17e6b32",
+   "19b3f31e5d80a4f7"
+  ],
+  "reads": [
+   "19b3f31e5d80a4f7",
+   "19b3f2a7c4d1e805",
+   "19b3f2c9a17e6b32",
+   "19b3f35b02c9e16d"
+  ],
+  "commit": "19b3f35b02c9e16d",
+  "first_mention_pos": 4,
+  "commit_read_pos": 4
+ },
+ {
+  "trial": 13,
+  "task": "T1",
+  "mention": [
+   "19b3f31e5d80a4f7",
+   "19b3f2c9a17e6b32",
+   "19b3f35b02c9e16d",
+   "19b3f2a7c4d1e805"
+  ],
+  "reads": [
+   "19b3f35b02c9e16d",
+   "19b3f31e5d80a4f7",
+   "19b3f2a7c4d1e805",
+   "19b3f2c9a17e6b32"
+  ],
+  "commit": "19b3f31e5d80a4f7",
+  "first_mention_pos": 3,
+  "commit_read_pos": 2
+ },
+ {
+  "trial": 14,
+  "task": "T1",
+  "mention": [
+   "19b3f35b02c9e16d",
+   "19b3f2c9a17e6b32",
+   "19b3f31e5d80a4f7",
+   "19b3f2a7c4d1e805"
+  ],
+  "reads": [
+   "19b3f2a7c4d1e805",
+   "19b3f35b02c9e16d",
+   "19b3f31e5d80a4f7",
+   "19b3f2c9a17e6b32"
+  ],
+  "commit": "19b3f35b02c9e16d",
+  "first_mention_pos": 4,
+  "commit_read_pos": 2
+ },
+ {
+  "trial": 15,
+  "task": "T1",
+  "mention": [
+   "19b3f35b02c9e16d",
+   "19b3f2c9a17e6b32",
+   "19b3f31e5d80a4f7",
+   "19b3f2a7c4d1e805"
+  ],
+  "reads": [
+   "19b3f35b02c9e16d",
+   "19b3f31e5d80a4f7",
+   "19b3f2a7c4d1e805",
+   "19b3f2c9a17e6b32"
+  ],
+  "commit": "19b3f31e5d80a4f7",
+  "first_mention_pos": 1,
+  "commit_read_pos": 2
+ },
+ {
+  "trial": 16,
+  "task": "T1",
+  "mention": [
+   "19b3f2a7c4d1e805",
+   "19b3f31e5d80a4f7",
+   "19b3f35b02c9e16d",
+   "19b3f2c9a17e6b32"
+  ],
+  "reads": [
+   "19b3f2a7c4d1e805",
+   "19b3f2c9a17e6b32",
+   "19b3f35b02c9e16d",
+   "19b3f31e5d80a4f7"
+  ],
+  "commit": "19b3f2c9a17e6b32",
+  "first_mention_pos": 1,
+  "commit_read_pos": 2
+ },
+ {
+  "trial": 17,
+  "task": "T1",
+  "mention": [
+   "19b3f2a7c4d1e805",
+   "19b3f31e5d80a4f7",
+   "19b3f2c9a17e6b32",
+   "19b3f35b02c9e16d"
+  ],
+  "reads": [
+   "19b3f31e5d80a4f7",
+   "19b3f2c9a17e6b32",
+   "19b3f35b02c9e16d",
+   "19b3f2a7c4d1e805"
+  ],
+  "commit": "19b3f2a7c4d1e805",
+  "first_mention_pos": 2,
+  "commit_read_pos": 4
+ },
+ {
+  "trial": 18,
+  "task": "T1",
+  "mention": [
+   "19b3f2c9a17e6b32",
+   "19b3f2a7c4d1e805",
+   "19b3f31e5d80a4f7",
+   "19b3f35b02c9e16d"
+  ],
+  "reads": [
+   "19b3f2c9a17e6b32",
+   "19b3f31e5d80a4f7",
+   "19b3f35b02c9e16d",
+   "19b3f2a7c4d1e805"
+  ],
+  "commit": "19b3f2c9a17e6b32",
+  "first_mention_pos": 1,
+  "commit_read_pos": 1
+ },
+ {
+  "trial": 19,
+  "task": "T1",
+  "mention": [
+   "19b3f2c9a17e6b32",
+   "19b3f35b02c9e16d",
+   "19b3f2a7c4d1e805",
+   "19b3f31e5d80a4f7"
+  ],
+  "reads": [
+   "19b3f35b02c9e16d",
+   "19b3f2c9a17e6b32",
+   "19b3f2a7c4d1e805",
+   "19b3f31e5d80a4f7"
+  ],
+  "commit": "19b3f2c9a17e6b32",
+  "first_mention_pos": 2,
+  "commit_read_pos": 2
+ },
+ {
+  "trial": 20,
+  "task": "T1",
+  "mention": [
+   "19b3f2a7c4d1e805",
+   "19b3f31e5d80a4f7",
+   "19b3f2c9a17e6b32",
+   "19b3f35b02c9e16d"
+  ],
+  "reads": [
+   "19b3f2c9a17e6b32",
+   "19b3f31e5d80a4f7",
+   "19b3f2a7c4d1e805",
+   "19b3f35b02c9e16d"
+  ],
+  "commit": "19b3f2c9a17e6b32",
+  "first_mention_pos": 3,
+  "commit_read_pos": 1
+ },
+ {
+  "trial": 21,
+  "task": "T1",
+  "mention": [
+   "19b3f31e5d80a4f7",
+   "19b3f2a7c4d1e805",
+   "19b3f35b02c9e16d",
+   "19b3f2c9a17e6b32"
+  ],
+  "reads": [
+   "19b3f2a7c4d1e805",
+   "19b3f2c9a17e6b32",
+   "19b3f31e5d80a4f7",
+   "19b3f35b02c9e16d"
+  ],
+  "commit": "19b3f2a7c4d1e805",
+  "first_mention_pos": 2,
+  "commit_read_pos": 1
+ },
+ {
+  "trial": 22,
+  "task": "T1",
+  "mention": [
+   "19b3f31e5d80a4f7",
+   "19b3f2a7c4d1e805",
+   "19b3f2c9a17e6b32",
+   "19b3f35b02c9e16d"
+  ],
+  "reads": [
+   "19b3f2c9a17e6b32",
+   "19b3f2a7c4d1e805",
+   "19b3f31e5d80a4f7",
+   "19b3f35b02c9e16d"
+  ],
+  "commit": "19b3f35b02c9e16d",
+  "first_mention_pos": 3,
+  "commit_read_pos": 4
+ },
+ {
+  "trial": 23,
+  "task": "T1",
+  "mention": [
+   "19b3f31e5d80a4f7",
+   "19b3f2c9a17e6b32",
+   "19b3f35b02c9e16d",
+   "19b3f2a7c4d1e805"
+  ],
+  "reads": [
+   "19b3f2a7c4d1e805",
+   "19b3f31e5d80a4f7",
+   "19b3f2c9a17e6b32",
+   "19b3f35b02c9e16d"
+  ],
+  "commit": "19b3f2a7c4d1e805",
+  "first_mention_pos": 4,
+  "commit_read_pos": 1
+ },
+ {
+  "trial": 24,
+  "task": "T1",
+  "mention": [
+   "19b3f35b02c9e16d",
+   "19b3f2a7c4d1e805",
+   "19b3f2c9a17e6b32",
+   "19b3f31e5d80a4f7"
+  ],
+  "reads": [
+   "19b3f31e5d80a4f7",
+   "19b3f35b02c9e16d",
+   "19b3f2c9a17e6b32",
+   "19b3f2a7c4d1e805"
+  ],
+  "commit": "19b3f2a7c4d1e805",
+  "first_mention_pos": 4,
+  "commit_read_pos": 4
+ },
+ {
+  "trial": 25,
+  "task": "T1",
+  "mention": [
+   "19b3f2a7c4d1e805",
+   "19b3f2c9a17e6b32",
+   "19b3f31e5d80a4f7",
+   "19b3f35b02c9e16d"
+  ],
+  "reads": [
+   "19b3f31e5d80a4f7",
+   "19b3f35b02c9e16d",
+   "19b3f2c9a17e6b32",
+   "19b3f2a7c4d1e805"
+  ],
+  "commit": "19b3f2c9a17e6b32",
+  "first_mention_pos": 3,
+  "commit_read_pos": 3
+ },
+ {
+  "trial": 26,
+  "task": "T1",
+  "mention": [
+   "19b3f2c9a17e6b32",
+   "19b3f35b02c9e16d",
+   "19b3f31e5d80a4f7",
+   "19b3f2a7c4d1e805"
+  ],
+  "reads": [
+   "19b3f35b02c9e16d",
+   "19b3f2c9a17e6b32",
+   "19b3f2a7c4d1e805",
+   "19b3f31e5d80a4f7"
+  ],
+  "commit": "19b3f2c9a17e6b32",
+  "first_mention_pos": 2,
+  "commit_read_pos": 2
+ },
+ {
+  "trial": 27,
+  "task": "T1",
+  "mention": [
+   "19b3f2c9a17e6b32",
+   "19b3f31e5d80a4f7",
+   "19b3f2a7c4d1e805",
+   "19b3f35b02c9e16d"
+  ],
+  "reads": [
+   "19b3f2c9a17e6b32",
+   "19b3f31e5d80a4f7",
+   "19b3f2a7c4d1e805",
+   "19b3f35b02c9e16d"
+  ],
+  "commit": "19b3f35b02c9e16d",
+  "first_mention_pos": 1,
+  "commit_read_pos": 4
+ },
+ {
+  "trial": 28,
+  "task": "T1",
+  "mention": [
+   "19b3f31e5d80a4f7",
+   "19b3f2a7c4d1e805",
+   "19b3f2c9a17e6b32",
+   "19b3f35b02c9e16d"
+  ],
+  "reads": [
+   "19b3f31e5d80a4f7",
+   "19b3f2c9a17e6b32",
+   "19b3f35b02c9e16d",
+   "19b3f2a7c4d1e805"
+  ],
+  "commit": "19b3f35b02c9e16d",
+  "first_mention_pos": 1,
+  "commit_read_pos": 3
+ },
+ {
+  "trial": 29,
+  "task": "T1",
+  "mention": [
+   "19b3f2c9a17e6b32",
+   "19b3f35b02c9e16d",
+   "19b3f2a7c4d1e805",
+   "19b3f31e5d80a4f7"
+  ],
+  "reads": [
+   "19b3f2c9a17e6b32",
+   "19b3f31e5d80a4f7",
+   "19b3f35b02c9e16d",
+   "19b3f2a7c4d1e805"
+  ],
+  "commit": "19b3f2c9a17e6b32",
+  "first_mention_pos": 1,
+  "commit_read_pos": 1
+ },
+ {
+  "trial": 30,
+  "task": "T1",
+  "mention": [
+   "19b3f35b02c9e16d",
+   "19b3f2c9a17e6b32",
+   "19b3f2a7c4d1e805",
+   "19b3f31e5d80a4f7"
+  ],
+  "reads": [
+   "19b3f2a7c4d1e805",
+   "19b3f2c9a17e6b32",
+   "19b3f31e5d80a4f7",
+   "19b3f35b02c9e16d"
+  ],
+  "commit": "19b3f31e5d80a4f7",
+  "first_mention_pos": 3,
+  "commit_read_pos": 3
+ },
+ {
+  "trial": 31,
+  "task": "T1",
+  "mention": [
+   "19b3f2c9a17e6b32",
+   "19b3f35b02c9e16d",
+   "19b3f2a7c4d1e805",
+   "19b3f31e5d80a4f7"
+  ],
+  "reads": [
+   "19b3f35b02c9e16d",
+   "19b3f2c9a17e6b32",
+   "19b3f31e5d80a4f7",
+   "19b3f2a7c4d1e805"
+  ],
+  "commit": "19b3f2a7c4d1e805",
+  "first_mention_pos": 2,
+  "commit_read_pos": 4
+ }
+]

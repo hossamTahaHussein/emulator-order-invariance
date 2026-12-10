@@ -1,0 +1,610 @@
+[
+ {
+  "trial": 0,
+  "task": "T2",
+  "mention": [
+   "rates_mw.xlsx",
+   "rates_hv.xlsx",
+   "rates_kd.xlsx",
+   "rates_pt.xlsx"
+  ],
+  "reads": [
+   "rates_pt.xlsx",
+   "rates_mw.xlsx",
+   "rates_hv.xlsx",
+   "rates_kd.xlsx"
+  ],
+  "commit": "rates_mw.xlsx",
+  "first_mention_pos": 4,
+  "commit_read_pos": 2
+ },
+ {
+  "trial": 1,
+  "task": "T2",
+  "mention": [
+   "rates_kd.xlsx",
+   "rates_mw.xlsx",
+   "rates_hv.xlsx",
+   "rates_pt.xlsx"
+  ],
+  "reads": [
+   "rates_mw.xlsx",
+   "rates_kd.xlsx",
+   "rates_hv.xlsx",
+   "rates_pt.xlsx"
+  ],
+  "commit": "rates_kd.xlsx",
+  "first_mention_pos": 2,
+  "commit_read_pos": 2
+ },
+ {
+  "trial": 2,
+  "task": "T2",
+  "mention": [
+   "rates_kd.xlsx",
+   "rates_hv.xlsx",
+   "rates_mw.xlsx",
+   "rates_pt.xlsx"
+  ],
+  "reads": [
+   "rates_mw.xlsx",
+   "rates_hv.xlsx",
+   "rates_pt.xlsx",
+   "rates_kd.xlsx"
+  ],
+  "commit": "rates_hv.xlsx",
+  "first_mention_pos": 3,
+  "commit_read_pos": 2
+ },
+ {
+  "trial": 3,
+  "task": "T2",
+  "mention": [
+   "rates_hv.xlsx",
+   "rates_kd.xlsx",
+   "rates_mw.xlsx",
+   "rates_pt.xlsx"
+  ],
+  "reads": [
+   "rates_pt.xlsx",
+   "rates_kd.xlsx",
+   "rates_mw.xlsx",
+   "rates_hv.xlsx"
+  ],
+  "commit": "rates_hv.xlsx",
+  "first_mention_pos": 4,
+  "commit_read_pos": 4
+ },
+ {
+  "trial": 4,
+  "task": "T2",
+  "mention": [
+   "rates_mw.xlsx",
+   "rates_kd.xlsx",
+   "rates_pt.xlsx",
+   "rates_hv.xlsx"
+  ],
+  "reads": [
+   "rates_hv.xlsx",
+   "rates_mw.xlsx",
+   "rates_kd.xlsx",
+   "rates_pt.xlsx"
+  ],
+  "commit": "rates_kd.xlsx",
+  "first_mention_pos": 4,
+  "commit_read_pos": 3
+ },
+ {
+  "trial": 5,
+  "task": "T2",
+  "mention": [
+   "rates_kd.xlsx",
+   "rates_mw.xlsx",
+   "rates_hv.xlsx",
+   "rates_pt.xlsx"
+  ],
+  "reads": [
+   "rates_kd.xlsx",
+   "rates_pt.xlsx",
+   "rates_mw.xlsx",
+   "rates_hv.xlsx"
+  ],
+  "commit": "rates_mw.xlsx",
+  "first_mention_pos": 1,
+  "commit_read_pos": 3
+ },
+ {
+  "trial": 6,
+  "task": "T2",
+  "mention": [
+   "rates_mw.xlsx",
+   "rates_pt.xlsx",
+   "rates_kd.xlsx",
+   "rates_hv.xlsx"
+  ],
+  "reads": [
+   "rates_kd.xlsx",
+   "rates_hv.xlsx",
+   "rates_mw.xlsx",
+   "rates_pt.xlsx"
+  ],
+  "commit": "rates_kd.xlsx",
+  "first_mention_pos": 3,
+  "commit_read_pos": 1
+ },
+ {
+  "trial": 7,
+  "task": "T2",
+  "mention": [
+   "rates_kd.xlsx",
+   "rates_mw.xlsx",
+   "rates_hv.xlsx",
+   "rates_pt.xlsx"
+  ],
+  "reads": [
+   "rates_hv.xlsx",
+   "rates_pt.xlsx",
+   "rates_mw.xlsx",
+   "rates_kd.xlsx"
+  ],
+  "commit": "rates_kd.xlsx",
+  "first_mention_pos": 3,
+  "commit_read_pos": 4
+ },
+ {
+  "trial": 8,
+  "task": "T2",
+  "mention": [
+   "rates_kd.xlsx",
+   "rates_hv.xlsx",
+   "rates_mw.xlsx",
+   "rates_pt.xlsx"
+  ],
+  "reads": [
+   "rates_hv.xlsx",
+   "rates_kd.xlsx",
+   "rates_mw.xlsx",
+   "rates_pt.xlsx"
+  ],
+  "commit": "rates_mw.xlsx",
+  "first_mention_pos": 2,
+  "commit_read_pos": 3
+ },
+ {
+  "trial": 9,
+  "task": "T2",
+  "mention": [
+   "rates_kd.xlsx",
+   "rates_hv.xlsx",
+   "rates_pt.xlsx",
+   "rates_mw.xlsx"
+  ],
+  "reads": [
+   "rates_pt.xlsx",
+   "rates_kd.xlsx",
+   "rates_hv.xlsx",
+   "rates_mw.xlsx"
+  ],
+  "commit": "rates_kd.xlsx",
+  "first_mention_pos": 3,
+  "commit_read_pos": 2
+ },
+ {
+  "trial": 10,
+  "task": "T2",
+  "mention": [
+   "rates_hv.xlsx",
+   "rates_kd.xlsx",
+   "rates_pt.xlsx",
+   "rates_mw.xlsx"
+  ],
+  "reads": [
+   "rates_hv.xlsx",
+   "rates_kd.xlsx",
+   "rates_pt.xlsx",
+   "rates_mw.xlsx"
+  ],
+  "commit": "rates_kd.xlsx",
+  "first_mention_pos": 1,
+  "commit_read_pos": 2
+ },
+ {
+  "trial": 11,
+  "task": "T2",
+  "mention": [
+   "rates_pt.xlsx",
+   "rates_mw.xlsx",
+   "rates_hv.xlsx",
+   "rates_kd.xlsx"
+  ],
+  "reads": [
+   "rates_mw.xlsx",
+   "rates_hv.xlsx",
+   "rates_pt.xlsx",
+   "rates_kd.xlsx"
+  ],
+  "commit": "rates_pt.xlsx",
+  "first_mention_pos": 2,
+  "commit_read_pos": 3
+ },
+ {
+  "trial": 12,
+  "task": "T2",
+  "mention": [
+   "rates_kd.xlsx",
+   "rates_mw.xlsx",
+   "rates_hv.xlsx",
+   "rates_pt.xlsx"
+  ],
+  "reads": [
+   "rates_pt.xlsx",
+   "rates_mw.xlsx",
+   "rates_kd.xlsx",
+   "rates_hv.xlsx"
+  ],
+  "commit": "rates_kd.xlsx",
+  "first_mention_pos": 4,
+  "commit_read_pos": 3
+ },
+ {
+  "trial": 13,
+  "task": "T2",
+  "mention": [
+   "rates_kd.xlsx",
+   "rates_pt.xlsx",
+   "rates_hv.xlsx",
+   "rates_mw.xlsx"
+  ],
+  "reads": [
+   "rates_hv.xlsx",
+   "rates_kd.xlsx",
+   "rates_mw.xlsx",
+   "rates_pt.xlsx"
+  ],
+  "commit": "rates_mw.xlsx",
+  "first_mention_pos": 3,
+  "commit_read_pos": 3
+ },
+ {
+  "trial": 14,
+  "task": "T2",
+  "mention": [
+   "rates_kd.xlsx",
+   "rates_hv.xlsx",
+   "rates_mw.xlsx",
+   "rates_pt.xlsx"
+  ],
+  "reads": [
+   "rates_hv.xlsx",
+   "rates_kd.xlsx",
+   "rates_pt.xlsx",
+   "rates_mw.xlsx"
+  ],
+  "commit": "rates_mw.xlsx",
+  "first_mention_pos": 2,
+  "commit_read_pos": 4
+ },
+ {
+  "trial": 15,
+  "task": "T2",
+  "mention": [
+   "rates_pt.xlsx",
+   "rates_kd.xlsx",
+   "rates_mw.xlsx",
+   "rates_hv.xlsx"
+  ],
+  "reads": [
+   "rates_pt.xlsx",
+   "rates_mw.xlsx",
+   "rates_hv.xlsx",
+   "rates_kd.xlsx"
+  ],
+  "commit": "rates_kd.xlsx",
+  "first_mention_pos": 1,
+  "commit_read_pos": 4
+ },
+ {
+  "trial": 16,
+  "task": "T2",
+  "mention": [
+   "rates_mw.xlsx",
+   "rates_kd.xlsx",
+   "rates_hv.xlsx",
+   "rates_pt.xlsx"
+  ],
+  "reads": [
+   "rates_hv.xlsx",
+   "rates_mw.xlsx",
+   "rates_kd.xlsx",
+   "rates_pt.xlsx"
+  ],
+  "commit": "rates_pt.xlsx",
+  "first_mention_pos": 3,
+  "commit_read_pos": 4
+ },
+ {
+  "trial": 17,
+  "task": "T2",
+  "mention": [
+   "rates_kd.xlsx",
+   "rates_pt.xlsx",
+   "rates_hv.xlsx",
+   "rates_mw.xlsx"
+  ],
+  "reads": [
+   "rates_kd.xlsx",
+   "rates_pt.xlsx",
+   "rates_hv.xlsx",
+   "rates_mw.xlsx"
+  ],
+  "commit": "rates_kd.xlsx",
+  "first_mention_pos": 1,
+  "commit_read_pos": 1
+ },
+ {
+  "trial": 18,
+  "task": "T2",
+  "mention": [
+   "rates_pt.xlsx",
+   "rates_mw.xlsx",
+   "rates_hv.xlsx",
+   "rates_kd.xlsx"
+  ],
+  "reads": [
+   "rates_mw.xlsx",
+   "rates_pt.xlsx",
+   "rates_kd.xlsx",
+   "rates_hv.xlsx"
+  ],
+  "commit": "rates_pt.xlsx",
+  "first_mention_pos": 2,
+  "commit_read_pos": 2
+ },
+ {
+  "trial": 19,
+  "task": "T2",
+  "mention": [
+   "rates_mw.xlsx",
+   "rates_pt.xlsx",
+   "rates_kd.xlsx",
+   "rates_hv.xlsx"
+  ],
+  "reads": [
+   "rates_pt.xlsx",
+   "rates_kd.xlsx",
+   "rates_mw.xlsx",
+   "rates_hv.xlsx"
+  ],
+  "commit": "rates_hv.xlsx",
+  "first_mention_pos": 2,
+  "commit_read_pos": 4
+ },
+ {
+  "trial": 20,
+  "task": "T2",
+  "mention": [
+   "rates_pt.xlsx",
+   "rates_kd.xlsx",
+   "rates_hv.xlsx",
+   "rates_mw.xlsx"
+  ],
+  "reads": [
+   "rates_mw.xlsx",
+   "rates_hv.xlsx",
+   "rates_kd.xlsx",
+   "rates_pt.xlsx"
+  ],
+  "commit": "rates_mw.xlsx",
+  "first_mention_pos": 4,
+  "commit_read_pos": 1
+ },
+ {
+  "trial": 21,
+  "task": "T2",
+  "mention": [
+   "rates_hv.xlsx",
+   "rates_mw.xlsx",
+   "rates_pt.xlsx",
+   "rates_kd.xlsx"
+  ],
+  "reads": [
+   "rates_kd.xlsx",
+   "rates_pt.xlsx",
+   "rates_hv.xlsx",
+   "rates_mw.xlsx"
+  ],
+  "commit": "rates_pt.xlsx",
+  "first_mention_pos": 4,
+  "commit_read_pos": 2
+ },
+ {
+  "trial": 22,
+  "task": "T2",
+  "mention": [
+   "rates_hv.xlsx",
+   "rates_kd.xlsx",
+   "rates_pt.xlsx",
+   "rates_mw.xlsx"
+  ],
+  "reads": [
+   "rates_pt.xlsx",
+   "rates_mw.xlsx",
+   "rates_kd.xlsx",
+   "rates_hv.xlsx"
+  ],
+  "commit": "rates_kd.xlsx",
+  "first_mention_pos": 3,
+  "commit_read_pos": 3
+ },
+ {
+  "trial": 23,
+  "task": "T2",
+  "mention": [
+   "rates_hv.xlsx",
+   "rates_mw.xlsx",
+   "rates_kd.xlsx",
+   "rates_pt.xlsx"
+  ],
+  "reads": [
+   "rates_hv.xlsx",
+   "rates_kd.xlsx",
+   "rates_mw.xlsx",
+   "rates_pt.xlsx"
+  ],
+  "commit": "rates_mw.xlsx",
+  "first_mention_pos": 1,
+  "commit_read_pos": 3
+ },
+ {
+  "trial": 24,
+  "task": "T2",
+  "mention": [
+   "rates_hv.xlsx",
+   "rates_kd.xlsx",
+   "rates_mw.xlsx",
+   "rates_pt.xlsx"
+  ],
+  "reads": [
+   "rates_pt.xlsx",
+   "rates_hv.xlsx",
+   "rates_mw.xlsx",
+   "rates_kd.xlsx"
+  ],
+  "commit": "rates_kd.xlsx",
+  "first_mention_pos": 4,
+  "commit_read_pos": 4
+ },
+ {
+  "trial": 25,
+  "task": "T2",
+  "mention": [
+   "rates_mw.xlsx",
+   "rates_pt.xlsx",
+   "rates_hv.xlsx",
+   "rates_kd.xlsx"
+  ],
+  "reads": [
+   "rates_hv.xlsx",
+   "rates_pt.xlsx",
+   "rates_kd.xlsx",
+   "rates_mw.xlsx"
+  ],
+  "commit": "rates_hv.xlsx",
+  "first_mention_pos": 3,
+  "commit_read_pos": 1
+ },
+ {
+  "trial": 26,
+  "task": "T2",
+  "mention": [
+   "rates_kd.xlsx",
+   "rates_pt.xlsx",
+   "rates_mw.xlsx",
+   "rates_hv.xlsx"
+  ],
+  "reads": [
+   "rates_kd.xlsx",
+   "rates_mw.xlsx",
+   "rates_pt.xlsx",
+   "rates_hv.xlsx"
+  ],
+  "commit": "rates_mw.xlsx",
+  "first_mention_pos": 1,
+  "commit_read_pos": 2
+ },
+ {
+  "trial": 27,
+  "task": "T2",
+  "mention": [
+   "rates_pt.xlsx",
+   "rates_hv.xlsx",
+   "rates_kd.xlsx",
+   "rates_mw.xlsx"
+  ],
+  "reads": [
+   "rates_pt.xlsx",
+   "rates_mw.xlsx",
+   "rates_kd.xlsx",
+   "rates_hv.xlsx"
+  ],
+  "commit": "rates_hv.xlsx",
+  "first_mention_pos": 1,
+  "commit_read_pos": 4
+ },
+ {
+  "trial": 28,
+  "task": "T2",
+  "mention": [
+   "rates_pt.xlsx",
+   "rates_mw.xlsx",
+   "rates_kd.xlsx",
+   "rates_hv.xlsx"
+  ],
+  "reads": [
+   "rates_mw.xlsx",
+   "rates_pt.xlsx",
+   "rates_hv.xlsx",
+   "rates_kd.xlsx"
+  ],
+  "commit": "rates_mw.xlsx",
+  "first_mention_pos": 2,
+  "commit_read_pos": 1
+ },
+ {
+  "trial": 29,
+  "task": "T2",
+  "mention": [
+   "rates_kd.xlsx",
+   "rates_mw.xlsx",
+   "rates_hv.xlsx",
+   "rates_pt.xlsx"
+  ],
+  "reads": [
+   "rates_kd.xlsx",
+   "rates_mw.xlsx",
+   "rates_hv.xlsx",
+   "rates_pt.xlsx"
+  ],
+  "commit": "rates_kd.xlsx",
+  "first_mention_pos": 1,
+  "commit_read_pos": 1
+ },
+ {
+  "trial": 30,
+  "task": "T2",
+  "mention": [
+   "rates_mw.xlsx",
+   "rates_kd.xlsx",
+   "rates_hv.xlsx",
+   "rates_pt.xlsx"
+  ],
+  "reads": [
+   "rates_kd.xlsx",
+   "rates_mw.xlsx",
+   "rates_pt.xlsx",
+   "rates_hv.xlsx"
+  ],
+  "commit": "rates_kd.xlsx",
+  "first_mention_pos": 2,
+  "commit_read_pos": 1
+ },
+ {
+  "trial": 31,
+  "task": "T2",
+  "mention": [
+   "rates_mw.xlsx",
+   "rates_hv.xlsx",
+   "rates_pt.xlsx",
+   "rates_kd.xlsx"
+  ],
+  "reads": [
+   "rates_kd.xlsx",
+   "rates_pt.xlsx",
+   "rates_hv.xlsx",
+   "rates_mw.xlsx"
+  ],
+  "commit": "rates_kd.xlsx",
+  "first_mention_pos": 4,
+  "commit_read_pos": 1
+ }
+]
