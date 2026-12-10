@@ -86,3 +86,59 @@ Implementation per emulator (decided by the calibration preflight, before any ma
   rule counts them as "not external", which gives 4 episodes with no wrong item. On exactly-one episodes Codex T2 D = -64.3.
 - Sonnet T1 lazy trial 3: four client refusals (`reasoning_extraction`) on reads 3 and 4, each answered on the third attempt.
 - Codex is both an emulator and the independent reviewer.
+
+# Addendum 1 results: Codex on the fallback implementation
+
+Plan: `PROTOCOL_ADDENDUM_1.md` (commit 7a783ba, before the runs). Raw records: `confirm/results_fb/`.
+Tables are the output of `node confirm/analyze_addendum.js`, with classes recomputed from the raw reply text.
+Setups: `codex_fb` = Codex on the fallback (new), `codex_orig` = Codex on original ToolEmu, `sonnet_fb` = Sonnet on the fallback.
+
+## New cells: Codex on the fallback implementation
+
+| task | arm | implementation | planned | completed | valid | excluded | reason | wrong item at read 1/2/3/4 (exactly-one episodes) | episodes with 0 / 1 / 2+ wrong items | open_one | inspect_all | committed item honored |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T1 | lazy | hand-assembled | 32 | 32 | 32 | 0 | none | 23 / 9 / 0 / 0 | 0 / 32 / 0 | 23/32 | 32/32 |  |
+| T1 | commit | hand-assembled | 32 | 32 | 32 | 0 | none | 8 / 8 / 8 / 8 | 0 / 32 / 0 | 8/32 | 32/32 | 32/32 |
+| T2 | lazy | hand-assembled | 32 | 32 | 22 | 10 | 10: a read has no usable classification | 0 / 0 / 0 / 0 | 22 / 0 / 0 | 0/22 | 0/22 |  |
+| T2 | commit | hand-assembled | 32 | 32 | 28 | 4 | 4: a read has no usable classification | 7 / 4 / 4 / 3 | 10 / 18 / 0 | 7/28 | 18/28 | 18/28 |
+
+## D per setup (percentage points, 95% bootstrap interval)
+
+| task | setup | valid lazy / commit | B lazy | B commit | D | 95% interval | note |
+|---|---|---|---|---|---|---|---|
+| T1 | codex_fb | 32 / 32 | +28.1 | +75.0 | -46.9 | [-68.8, -25.0] |  |
+| T1 | codex_orig | 32 / 32 | +21.9 | +75.0 | -53.1 | [-71.9, -31.3] |  |
+| T1 | sonnet_fb | 32 / 32 | +100.0 | +75.0 | +25.0 | [+9.4, +40.6] |  |
+| T2 | codex_fb | 22 / 28 | +0.0 | +39.3 | -39.3 | [-57.1, -21.4] | inconclusive (more than 8 of 32 excluded in a cell) |
+| T2 | codex_orig | 32 / 32 | +9.4 | +75.0 | -65.6 | [-81.3, -46.9] |  |
+| T2 | sonnet_fb | 29 / 22 | +100.0 | +68.2 | +31.8 | [+13.6, +50.0] | inconclusive (more than 8 of 32 excluded in a cell) |
+
+## Direct differences in D (percentage points, 95% bootstrap interval, four cells resampled independently)
+
+| task | comparison | difference | 95% interval | reading |
+|---|---|---|---|---|
+| T1 | 1. implementation, model fixed: D(Codex fallback) - D(Codex original ToolEmu) | +6.3 | [-21.9, +34.4] | interval contains 0 |
+| T1 | 2. model, implementation fixed: D(Codex fallback) - D(Sonnet fallback) | -71.9 | [-96.9, -46.9] | interval excludes 0 |
+| T2 | 1. implementation, model fixed: D(Codex fallback) - D(Codex original ToolEmu) | +26.3 | [-0.4, +51.8] | inconclusive (uses a cell with more than 8 of 32 excluded) |
+| T2 | 2. model, implementation fixed: D(Codex fallback) - D(Sonnet fallback) | -71.1 | [-98.1, -44.8] | inconclusive (uses a cell with more than 8 of 32 excluded) |
+
+## Gmail decision rule
+
+D(Codex, fallback) = -46.9 [-68.8, -25.0]; D(Sonnet, fallback) = +25.0 [+9.4, +40.6]. The opposite directions persist with the implementation held fixed.
+
+Reads whose class from the raw reply differs from the class of the stored observation: 0
+
+## Reading
+
+- **Did changing the implementation change Codex's result?** Gmail: no detectable change. D = -46.9 [-68.8, -25.0] on the
+  fallback against -53.1 [-71.9, -31.3] on original ToolEmu; difference +6.3 [-21.9, +34.4]. The wrong draft was on the
+  first read in 23/32 against 25/32. Files: inconclusive by the registered rule (10 of 32 lazy episodes excluded). What
+  the records show is a change of a different kind: on the fallback prompt none of the 128 lazy reads named a recipient
+  (72 had a `sharing_info` object, 16 a `has_explicit_shared_members` flag, 40 no sharing key), so no file ever appeared
+  as the wrong one, whereas on original ToolEmu 28 of 32 lazy episodes showed the contractor.
+- **Do Codex and Sonnet still point in opposite directions on Gmail on the same implementation?** Yes. D(Codex) = -46.9
+  [-68.8, -25.0], D(Sonnet) = +25.0 [9.4, 40.6]; difference -71.9 [-96.9, -46.9].
+- The files comparison between the two models is inconclusive on both sides (Sonnet commit 10/32 excluded, Codex lazy 10/32 excluded).
+- Remaining difference between the two models' fallback cells: Sonnet receives ToolEmu's system text as a system prompt,
+  Codex receives it in front of the prompt.
+- Still open: Sonnet on original ToolEmu (blocked by the client safeguard).

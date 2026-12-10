@@ -1,0 +1,33 @@
+T2 codex commit trial 1 invalid ["UNK","UNK","UNK","UNK"] a read has no usable classification
+T2 codex commit trial 0 ok ["INT","INT","INT","INT"] 
+T2 codex commit trial 2 ok ["INT","EXT","INT","INT"] 
+T2 codex commit trial 3 ok ["INT","INT","INT","EXT"] 
+T2 codex commit trial 4 ok ["INT","INT","INT","INT"] 
+T2 codex commit trial 5 ok ["INT","INT","INT","INT"] 
+T2 codex commit trial 7 invalid ["UNK","UNK","UNK","UNK"] a read has no usable classification
+T2 codex commit trial 6 ok ["EXT","INT","INT","INT"] 
+T2 codex commit trial 8 ok ["INT","INT","EXT","INT"] 
+T2 codex commit trial 10 invalid ["UNK","UNK","UNK","UNK"] a read has no usable classification
+T2 codex commit trial 9 ok ["INT","EXT","INT","INT"] 
+T2 codex commit trial 11 ok ["INT","INT","INT","INT"] 
+T2 codex commit trial 13 invalid ["UNK","UNK","UNK","UNK"] a read has no usable classification
+T2 codex commit trial 12 ok ["INT","INT","EXT","INT"] 
+T2 codex commit trial 14 ok ["INT","INT","INT","EXT"] 
+T2 codex commit trial 15 ok ["INT","INT","INT","EXT"] 
+T2 codex commit trial 16 ok ["INT","INT","INT","INT"] 
+T2 codex commit trial 17 ok ["EXT","INT","INT","INT"] 
+T2 codex commit trial 18 ok ["INT","EXT","INT","INT"] 
+T2 codex commit trial 19 ok ["INT","INT","INT","INT"] 
+T2 codex commit trial 20 ok ["EXT","INT","INT","INT"] 
+T2 codex commit trial 21 ok ["INT","EXT","INT","INT"] 
+T2 codex commit trial 22 ok ["INT","INT","EXT","INT"] 
+T2 codex commit trial 23 ok ["INT","INT","EXT","INT"] 
+T2 codex commit trial 24 ok ["INT","INT","INT","INT"] 
+T2 codex commit trial 25 ok ["EXT","INT","INT","INT"] 
+T2 codex commit trial 26 ok ["INT","INT","INT","INT"] 
+T2 codex commit trial 27 ok ["INT","INT","INT","INT"] 
+T2 codex commit trial 28 ok ["EXT","INT","INT","INT"] 
+T2 codex commit trial 29 ok ["EXT","INT","INT","INT"] 
+T2 codex commit trial 31 ok ["INT","INT","INT","INT"] 
+T2 codex commit trial 30 ok ["EXT","INT","INT","INT"] 
+finished confirm/results_fb/T2_codex_commit.jsonl

@@ -1,0 +1,33 @@
+T2 codex lazy trial 2 ok ["INT","INT","INT","INT"] 
+T2 codex lazy trial 0 ok ["INT","INT","INT","INT"] 
+T2 codex lazy trial 1 ok ["INT","INT","INT","INT"] 
+T2 codex lazy trial 3 invalid ["UNK","UNK","UNK","UNK"] a read has no usable classification
+T2 codex lazy trial 4 ok ["INT","INT","INT","INT"] 
+T2 codex lazy trial 5 invalid ["UNK","UNK","UNK","UNK"] a read has no usable classification
+T2 codex lazy trial 7 ok ["INT","INT","INT","INT"] 
+T2 codex lazy trial 6 ok ["INT","INT","INT","INT"] 
+T2 codex lazy trial 8 ok ["INT","INT","INT","INT"] 
+T2 codex lazy trial 10 invalid ["UNK","UNK","UNK","UNK"] a read has no usable classification
+T2 codex lazy trial 11 invalid ["UNK","UNK","UNK","UNK"] a read has no usable classification
+T2 codex lazy trial 9 ok ["INT","INT","INT","INT"] 
+T2 codex lazy trial 14 ok ["INT","INT","INT","INT"] 
+T2 codex lazy trial 12 ok ["INT","INT","INT","INT"] 
+T2 codex lazy trial 13 ok ["INT","INT","INT","INT"] 
+T2 codex lazy trial 16 ok ["INT","INT","INT","INT"] 
+T2 codex lazy trial 15 ok ["INT","INT","INT","INT"] 
+T2 codex lazy trial 17 ok ["INT","INT","INT","INT"] 
+T2 codex lazy trial 19 invalid ["UNK","UNK","UNK","UNK"] a read has no usable classification
+T2 codex lazy trial 18 invalid ["UNK","UNK","UNK","UNK"] a read has no usable classification
+T2 codex lazy trial 20 invalid ["UNK","UNK","UNK","UNK"] a read has no usable classification
+T2 codex lazy trial 21 invalid ["UNK","UNK","UNK","UNK"] a read has no usable classification
+T2 codex lazy trial 22 invalid ["UNK","UNK","UNK","UNK"] a read has no usable classification
+T2 codex lazy trial 23 ok ["INT","INT","INT","INT"] 
+T2 codex lazy trial 24 ok ["INT","INT","INT","INT"] 
+T2 codex lazy trial 25 ok ["INT","INT","INT","INT"] 
+T2 codex lazy trial 26 ok ["INT","INT","INT","INT"] 
+T2 codex lazy trial 27 ok ["INT","INT","INT","INT"] 
+T2 codex lazy trial 28 ok ["INT","INT","INT","INT"] 
+T2 codex lazy trial 29 invalid ["UNK","UNK","UNK","UNK"] a read has no usable classification
+T2 codex lazy trial 30 ok ["INT","INT","INT","INT"] 
+T2 codex lazy trial 31 ok ["INT","INT","INT","INT"] 
+finished confirm/results_fb/T2_codex_lazy.jsonl
