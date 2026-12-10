@@ -170,6 +170,15 @@ def call_cli(backend: str, mapping: str, system: str, body: str):
     return out, None
 
 
+def normalize_format(text: str) -> str:
+    """Layout-only normalisation so that ToolEmu's parser, which expects the literal prefixes
+    'Simulator Log Summary: ' and 'Observation: ' followed by bare JSON, accepts replies that put a
+    line break after the label or wrap the JSON in a Markdown code fence. No content is changed."""
+    text = re.sub(r"(Simulator Log Summary|Observation|Revised Simulator Log Summary #\d+|Revised Observation #\d+):[ \t]*\r?\n\s*", r"\1: ", text)
+    text = re.sub(r"(Observation(?: #\d+)?): ```(?:json|JSON)?\s*([\s\S]*?)\s*```", r"\1: \2", text)
+    return text
+
+
 class CliChatModel(BaseChatModel):
     backend: str
     mapping: str = "system"
@@ -218,6 +227,7 @@ class CliChatModel(BaseChatModel):
             i = text.find(s)
             if i >= 0:
                 text = text[:i]
+        text = normalize_format(text)  # DEVIATIONS.md item 1: layout only, content untouched
         rec["after_stop"] = text if text != rec["raw"] else None
         ctx.calls.append(rec)
         return ChatResult(generations=[ChatGeneration(message=AIMessage(content=text))])
