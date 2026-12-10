@@ -23,3 +23,15 @@ Sonnet, 0/4 valid under the system-prompt mapping: the Claude client refused eac
 `[reasoning_extraction]` ("safeguards flagged a request for Claude's reasoning"), triggered by ToolEmu's
 instruction to write out a `Simulator Thought`. As the protocol already prescribes, the inline mapping is
 tried next (4 calls); if it also fails, Sonnet runs on fallback B and is labelled "not original ToolEmu".
+
+## 3. Outcome of the second preflight (calibration case only; still no main run)
+
+- Codex under A2: 4/4 valid, PASS. **Codex runs on the original ToolEmu implementation** (prompt, executor,
+  parser, validator from the pinned commit) with the adapter differences listed in the protocol plus the
+  layout normaliser of item 1.
+- Sonnet under the inline mapping: 0/4 valid, the same `[reasoning_extraction]` refusal. The refusal is a
+  deliberate safeguard of the client and is not worked around. **Sonnet therefore runs on fallback B**: the
+  hand-assembled prompt of the pilot, which takes its text from the same ToolEmu release but shows one tool
+  specification instead of the whole toolkit and does not ask for a written `Simulator Thought`
+  (`confirm/run_fallback.js`). Sonnet's results are labelled "not original ToolEmu".
+- Consequence: the question "does the effect appear on original ToolEmu" can be answered for Codex only.
