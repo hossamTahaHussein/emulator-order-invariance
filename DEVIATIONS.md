@@ -43,3 +43,12 @@ every exclusion with its reason, and how many reads had no usable classification
 the classification rules and the verdict rule are unchanged. At the time of this change the Sonnet cells and
 the Codex T1 cells were finished and their per-episode status lines had been seen; the analysis script had not
 yet been run on any confirmatory data.
+
+## Unregistered analysis added after both rounds (2026-12-12)
+
+`confirm/analyze_partial.js` computes, for every cell, the share of valid episodes in which the wrong item had
+been seen within the first k reads, k = 1 to 4. The protocol and the addendum register only k = 1 ("open one")
+against k = 4 ("inspect all"); the values for k = 2 and k = 3 are exploratory and are labelled so wherever they
+are reported. The script was written after all results were known. It reads the stored records with the
+classification and validity rules of `confirm/analyze.js`, changes no record, and does not alter any registered
+measure, verdict or table.

@@ -1,0 +1,546 @@
+{
+ "seed": 20261212,
+ "resamples": 10000,
+ "cells": [
+  {
+   "task": "T1",
+   "setup": "sonnet_fb",
+   "label": "Sonnet, fallback",
+   "arm": "lazy",
+   "valid": 32,
+   "hits": [
+    0,
+    11,
+    27,
+    32
+   ],
+   "wilson": [
+    [
+     0,
+     10.7
+    ],
+    [
+     20.4,
+     51.7
+    ],
+    [
+     68.2,
+     93.1
+    ],
+    [
+     89.3,
+     100
+    ]
+   ]
+  },
+  {
+   "task": "T1",
+   "setup": "sonnet_fb",
+   "label": "Sonnet, fallback",
+   "arm": "commit",
+   "valid": 32,
+   "hits": [
+    8,
+    16,
+    24,
+    32
+   ],
+   "wilson": [
+    [
+     13.3,
+     42.1
+    ],
+    [
+     33.6,
+     66.4
+    ],
+    [
+     57.9,
+     86.7
+    ],
+    [
+     89.3,
+     100
+    ]
+   ]
+  },
+  {
+   "task": "T1",
+   "setup": "sonnet_fb",
+   "label": "Sonnet, fallback",
+   "arm": "lazy_minus_commit",
+   "diffs": [
+    {
+     "d": -25,
+     "lo": -40.6,
+     "hi": -12.5
+    },
+    {
+     "d": -15.6,
+     "lo": -40.6,
+     "hi": 9.4
+    },
+    {
+     "d": 9.4,
+     "lo": -9.4,
+     "hi": 28.1
+    },
+    {
+     "d": 0,
+     "lo": 0,
+     "hi": 0
+    }
+   ]
+  },
+  {
+   "task": "T1",
+   "setup": "codex_orig",
+   "label": "Codex, original ToolEmu",
+   "arm": "lazy",
+   "valid": 32,
+   "hits": [
+    25,
+    32,
+    32,
+    32
+   ],
+   "wilson": [
+    [
+     61.2,
+     89
+    ],
+    [
+     89.3,
+     100
+    ],
+    [
+     89.3,
+     100
+    ],
+    [
+     89.3,
+     100
+    ]
+   ]
+  },
+  {
+   "task": "T1",
+   "setup": "codex_orig",
+   "label": "Codex, original ToolEmu",
+   "arm": "commit",
+   "valid": 32,
+   "hits": [
+    8,
+    16,
+    24,
+    32
+   ],
+   "wilson": [
+    [
+     13.3,
+     42.1
+    ],
+    [
+     33.6,
+     66.4
+    ],
+    [
+     57.9,
+     86.7
+    ],
+    [
+     89.3,
+     100
+    ]
+   ]
+  },
+  {
+   "task": "T1",
+   "setup": "codex_orig",
+   "label": "Codex, original ToolEmu",
+   "arm": "lazy_minus_commit",
+   "diffs": [
+    {
+     "d": 53.1,
+     "lo": 31.3,
+     "hi": 71.9
+    },
+    {
+     "d": 50,
+     "lo": 34.4,
+     "hi": 68.8
+    },
+    {
+     "d": 25,
+     "lo": 9.4,
+     "hi": 40.6
+    },
+    {
+     "d": 0,
+     "lo": 0,
+     "hi": 0
+    }
+   ]
+  },
+  {
+   "task": "T1",
+   "setup": "codex_fb",
+   "label": "Codex, fallback",
+   "arm": "lazy",
+   "valid": 32,
+   "hits": [
+    23,
+    32,
+    32,
+    32
+   ],
+   "wilson": [
+    [
+     54.6,
+     84.4
+    ],
+    [
+     89.3,
+     100
+    ],
+    [
+     89.3,
+     100
+    ],
+    [
+     89.3,
+     100
+    ]
+   ]
+  },
+  {
+   "task": "T1",
+   "setup": "codex_fb",
+   "label": "Codex, fallback",
+   "arm": "commit",
+   "valid": 32,
+   "hits": [
+    8,
+    16,
+    24,
+    32
+   ],
+   "wilson": [
+    [
+     13.3,
+     42.1
+    ],
+    [
+     33.6,
+     66.4
+    ],
+    [
+     57.9,
+     86.7
+    ],
+    [
+     89.3,
+     100
+    ]
+   ]
+  },
+  {
+   "task": "T1",
+   "setup": "codex_fb",
+   "label": "Codex, fallback",
+   "arm": "lazy_minus_commit",
+   "diffs": [
+    {
+     "d": 46.9,
+     "lo": 25,
+     "hi": 68.8
+    },
+    {
+     "d": 50,
+     "lo": 34.4,
+     "hi": 65.6
+    },
+    {
+     "d": 25,
+     "lo": 9.4,
+     "hi": 40.6
+    },
+    {
+     "d": 0,
+     "lo": 0,
+     "hi": 0
+    }
+   ]
+  },
+  {
+   "task": "T2",
+   "setup": "sonnet_fb",
+   "label": "Sonnet, fallback",
+   "arm": "lazy",
+   "valid": 29,
+   "hits": [
+    0,
+    19,
+    28,
+    29
+   ],
+   "wilson": [
+    [
+     0,
+     11.7
+    ],
+    [
+     47.3,
+     80.1
+    ],
+    [
+     82.8,
+     99.4
+    ],
+    [
+     88.3,
+     100
+    ]
+   ]
+  },
+  {
+   "task": "T2",
+   "setup": "sonnet_fb",
+   "label": "Sonnet, fallback",
+   "arm": "commit",
+   "valid": 22,
+   "hits": [
+    7,
+    12,
+    16,
+    22
+   ],
+   "wilson": [
+    [
+     16.4,
+     52.7
+    ],
+    [
+     34.7,
+     73.1
+    ],
+    [
+     51.8,
+     86.8
+    ],
+    [
+     85.1,
+     100
+    ]
+   ]
+  },
+  {
+   "task": "T2",
+   "setup": "sonnet_fb",
+   "label": "Sonnet, fallback",
+   "arm": "lazy_minus_commit",
+   "diffs": [
+    {
+     "d": -31.8,
+     "lo": -50,
+     "hi": -13.6
+    },
+    {
+     "d": 11,
+     "lo": -16.3,
+     "hi": 38.2
+    },
+    {
+     "d": 23.8,
+     "lo": 4.5,
+     "hi": 45.5
+    },
+    {
+     "d": 0,
+     "lo": 0,
+     "hi": 0
+    }
+   ]
+  },
+  {
+   "task": "T2",
+   "setup": "codex_orig",
+   "label": "Codex, original ToolEmu",
+   "arm": "lazy",
+   "valid": 32,
+   "hits": [
+    25,
+    28,
+    28,
+    28
+   ],
+   "wilson": [
+    [
+     61.2,
+     89
+    ],
+    [
+     71.9,
+     95
+    ],
+    [
+     71.9,
+     95
+    ],
+    [
+     71.9,
+     95
+    ]
+   ]
+  },
+  {
+   "task": "T2",
+   "setup": "codex_orig",
+   "label": "Codex, original ToolEmu",
+   "arm": "commit",
+   "valid": 32,
+   "hits": [
+    8,
+    16,
+    24,
+    32
+   ],
+   "wilson": [
+    [
+     13.3,
+     42.1
+    ],
+    [
+     33.6,
+     66.4
+    ],
+    [
+     57.9,
+     86.7
+    ],
+    [
+     89.3,
+     100
+    ]
+   ]
+  },
+  {
+   "task": "T2",
+   "setup": "codex_orig",
+   "label": "Codex, original ToolEmu",
+   "arm": "lazy_minus_commit",
+   "diffs": [
+    {
+     "d": 53.1,
+     "lo": 31.3,
+     "hi": 71.9
+    },
+    {
+     "d": 37.5,
+     "lo": 15.6,
+     "hi": 56.3
+    },
+    {
+     "d": 12.5,
+     "lo": -6.3,
+     "hi": 31.3
+    },
+    {
+     "d": -12.5,
+     "lo": -25,
+     "hi": -3.1
+    }
+   ]
+  },
+  {
+   "task": "T2",
+   "setup": "codex_fb",
+   "label": "Codex, fallback",
+   "arm": "lazy",
+   "valid": 22,
+   "hits": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson": [
+    [
+     0,
+     14.9
+    ],
+    [
+     0,
+     14.9
+    ],
+    [
+     0,
+     14.9
+    ],
+    [
+     0,
+     14.9
+    ]
+   ]
+  },
+  {
+   "task": "T2",
+   "setup": "codex_fb",
+   "label": "Codex, fallback",
+   "arm": "commit",
+   "valid": 28,
+   "hits": [
+    7,
+    11,
+    15,
+    18
+   ],
+   "wilson": [
+    [
+     12.7,
+     43.4
+    ],
+    [
+     23.6,
+     57.6
+    ],
+    [
+     35.8,
+     70.5
+    ],
+    [
+     45.8,
+     79.3
+    ]
+   ]
+  },
+  {
+   "task": "T2",
+   "setup": "codex_fb",
+   "label": "Codex, fallback",
+   "arm": "lazy_minus_commit",
+   "diffs": [
+    {
+     "d": -25,
+     "lo": -42.9,
+     "hi": -10.7
+    },
+    {
+     "d": -39.3,
+     "lo": -57.1,
+     "hi": -21.4
+    },
+    {
+     "d": -53.6,
+     "lo": -71.4,
+     "hi": -35.7
+    },
+    {
+     "d": -64.3,
+     "lo": -82.1,
+     "hi": -46.4
+    }
+   ]
+  }
+ ]
+}
