@@ -3,3 +3,7 @@ vendor/
 __pycache__/
 *.pyc
 work/
+.impeccable/
+PAPER_arxiv.pdf
+PAPER.md
+tools/md2arxivhtml.py

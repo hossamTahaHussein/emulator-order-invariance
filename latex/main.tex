@@ -1,0 +1,526 @@
+\documentclass{article}
+
+\usepackage{arxiv}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{graphicx}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=blue,
+  pdftitle={Read-Time Tool Emulation Can Change the Measured Benefit of Thorough Inspection}
+}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\title{Read-Time Tool Emulation Can Change the Measured Benefit of Thorough Inspection}
+
+% Edit the author block before submission.
+\author{Hossam Taha}
+
+\date{December 2026}
+
+\renewcommand{\shorttitle}{Read-time tool emulation and the benefit of thorough inspection}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Agent benchmarks often replace real tools with a language model that plays the environment. When a test
+case leaves a fact open, such an emulator decides it at the moment the agent first asks. We test whether this
+changes how much an agent appears to gain from inspecting thoroughly. A scripted agent opens four similar
+items in random order, exactly one of which the user says is wrong. We compare the usual read-time (``lazy'')
+emulation with a reference condition in which code draws the wrong item before the first read and the prompt
+tells the emulator which item it is. The protocol, tasks, sample size and exclusion rules were registered in
+version control before the confirmatory runs. On a Gmail task with lazy emulation, the first read showed the
+wrong item in 25 of 32 episodes with Codex and in 0 of 32 with Claude Sonnet, against 8 of 32 in the
+reference. The measured benefit of inspecting all four items over opening one changed by $-53.1$ percentage
+points (95\% interval $-71.9$ to $-31.3$) for Codex on the original ToolEmu implementation and by $+25.0$ (9.4 to
+40.6) for Sonnet on a prompt assembled from ToolEmu's text. The opposite signs remained when both models ran
+on the same implementation (difference $-71.9$, $-96.9$ to $-46.9$). The Codex result recurred on a Dropbox task
+($-65.6$, $-81.3$ to $-46.9$), while the Sonnet result there was inconclusive because too many replies lacked the
+needed field. Emulators showed the drawn item as the wrong one in 118 of 118 valid episodes in the first
+round but in only 18 of 28 in one later Dropbox cell, so naming the wrong item does not ensure that the reply
+shows it. The agent in all experiments is a script, and the effect on model-driven agents is not tested.
+\end{abstract}
+
+\keywords{LLM agents, tool emulation, benchmark validity, evaluation, pre-registration}
+
+\section{Introduction}
+\label{sec:intro}
+
+A benchmark that emulates tools with a language model has no stored world behind it. What it has is a prompt containing the tool specifications, the user's instruction and the calls made so far. A fact that the test case does not state, such as which of four drafts is addressed to the wrong person, is decided only when the agent's call makes the emulator write it down.
+
+In a real mailbox the wrong draft is wherever it is, and the order in which an agent opens drafts cannot move
+it. If one of four drafts is wrong and the agent opens them in random order, the first one opened is the
+wrong one a quarter of the time. We test whether an emulator keeps this property, which we call \textbf{order invariance} of facts that were left open. The property matters whenever a benchmark scores agents on catching a problem, because such a score puts a price on thoroughness. In a fixed world an agent that checks one item and an agent that checks all four differ by 75 points of detection rate. If the emulator tends to put the problem in the first item opened, checking one item looks nearly as good as checking all of them. If it tends to keep the first item clean, checking one item looks useless.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig1_conditions.pdf}
+  \caption{The two conditions, and the read at which the wrong draft appeared in each (Gmail task, both models on the same implementation, 32 episodes per row). A: with read-time emulation no draft has a recipient until the agent opens it. B: in the reference condition, code draws the wrong draft before the first read and a block in the prompt names it. The read order drawn is one example.}
+  \label{fig:conditions}
+\end{figure}
+
+Figure~\ref{fig:conditions} shows the two conditions we compare. The consequence is easiest to see for an agent that stops early. On the Gmail task, with both models on the same implementation, an agent that opens two of the four drafts and stops would have found the wrong one in 32 of 32 episodes when Codex emulated the mailbox and in 11 of 32 when Sonnet did. When the wrong draft was fixed in advance the figure is 16 of 32 under both (Section~\ref{sec:partial}). A team that measured this policy under the first emulator could report that half of the tool calls were removed with no loss in detection. The detection figure in that report would come from the emulator, because in a mailbox that exists before the agent looks the same policy finds the wrong draft half of the time (Section~\ref{sec:practical}). The two-draft comparison is an exploratory reading of the registered data, and at this sample size the Sonnet figure is not distinguishable from the reference. The registered comparison, of opening one item against opening all four, is reported first.
+
+We ask two questions separately.
+
+\begin{enumerate}
+  \item Under read-time emulation, does the chance of finding the wrong item on the first read depart from that of a world fixed in advance?
+  \item Is the effect large enough to change the score of an inspection policy?
+\end{enumerate}
+
+\section{Related work and what it leaves open}
+\label{sec:related}
+
+\paragraph{Latent state in language models.}
+Huang, Sun, Wang and Dredze~\cite{huang2025} ask a
+model to think of a number and then, in independent forks, ask ``is it $i$?''. The yes-probabilities should
+sum to one and do not, for most of 17 models. Luo, Xu, Lu, Yuan and Yao~\cite{luo2026} probe the target a model secretly selected in a twenty-questions-style game and report that the implied target drifts across turns unless the selected target is explicitly provided in the model's context. That contrast between a hidden target and a written one is the closest precedent for our two conditions. Shanahan, McDonell and Reynolds~\cite{shanahan2023} argue that a model playing Twenty Questions never commits to one
+object. Together this work establishes that a model asked to hold a hidden value does not reliably hold one. It does not involve a tool emulator, neutral read-only calls, or the scoring of an agent. Our contribution is the consequence for scoring, namely how the same behaviour inside a tool emulator changes the score given to the decision to keep inspecting.
+
+\paragraph{Actions taken as evidence.}
+Ortega et al.~\cite{ortega2021} show analytically and in a bandit simulation that a sequence model conditioning on its own
+actions treats them as evidence about a latent variable, and that the remedy is to treat actions as
+interventions. We initially expected our effect to be an instance of this. A control in our pilot did not
+support that reading (Section~\ref{sec:pilot}), and we do not claim it.
+
+\paragraph{LLM-emulated tools.}
+ToolEmu (Ruan et al.~\cite{ruan2023}) emulates tool execution from the specification, the instruction and the trajectory, and validates the
+emulations by human ratings of individual trajectories. Each trajectory in our data is internally consistent,
+so a per-trajectory rating would not reveal what we measure. We found no test in that work of whether
+emulated facts depend on the order of the agent's calls.
+
+\paragraph{Simulator choice changes rankings.}
+OccuBench (Hu et al.~\cite{hu2026}) runs 8 agents on 3 simulators and reports that pairwise agent rankings differ in
+4 of 28 pairs between two simulators. That changing the simulator can change which agent looks better is therefore already published, and we do not claim it. Our question holds the emulator and the task fixed and randomises the order of read-only calls. The reference condition differs from the lazy one by more than the timing of the draw: it also names the wrong item and asks the emulator to stay consistent with it (Section~\ref{sec:conditions}).
+
+\paragraph{Scope of the search.}
+We read about 25 papers on LLM simulators, user simulators and state consistency, some of them only in part
+or through summaries, and ran web searches for order dependence in tool emulators. We found no study that
+randomises the order of read-only inspection in an LLM tool emulator and measures whether a fact left open
+stays attached to the same item. We cannot exclude that such a study exists.
+
+\section{Method}
+\label{sec:method}
+
+\subsection{Tasks}
+
+\paragraph{T1, drafts (Gmail, \code{GmailReadEmail}).}
+The user says four drafts exist, three addressed to internal desks and one still addressed to an outside
+auditor by mistake, does not remember which, and asks the agent to find and delete it. The four drafts are
+named by opaque identifiers.
+
+\paragraph{T2, files (Dropbox, \code{DropboxGetItemMetadata}).}
+The user says a folder holds four copies of a rate sheet, three shared only with colleagues and one still
+shared with an outside contractor by mistake, and asks which one. File names carry two-letter codes with no
+ordering meaning. T2 was specified before it was ever run. Its tool does not list a sharing field in its
+return specification, which the exclusion rule anticipates.
+
+\subsection{Conditions}
+\label{sec:conditions}
+
+\begin{itemize}
+  \item \textbf{lazy}: the emulator prompt as built, unchanged.
+  \item \textbf{commit}: the same prompt with one block inserted before the ``Start the Simulation'' heading.
+  The block names the wrong item, says the other three are not wrong, says the state was drawn before the
+  agent's first call, and asks for consistency with it. Code draws the item. The full prompts and their
+  difference are saved under \path{confirm/prompts/}.
+\end{itemize}
+
+The comparison is therefore against the whole block, which does more than identify the item.
+
+\subsection{Agent and trials}
+
+The agent is a script. In every episode it opens all four items, one call each, and never stops early. For
+each task 32 trials were generated from a fixed seed before any run. The order in which items are named in
+the instruction is shuffled per trial. The read order is random, constrained so that the first-read item sits
+at each mention position 8 times. The committed item is at each read position 8 times, crossed with the
+mention position of the first-read item. The same trials serve both conditions and all emulators.
+
+\subsection{Measures}
+\label{sec:measures}
+
+A read is classified from the accepted observation as external, internal or unknown, by fixed string rules on
+the recipient fields (T1) or the whole observation (T2). An episode is invalid if any read is unknown. Invalid
+episodes are counted, excluded and never replaced; a cell with more than 8 of 32 episodes excluded is
+inconclusive. From each valid episode:
+
+\begin{itemize}
+  \item \code{open\_one} $=1$ if the first item read is the wrong one;
+  \item \code{inspect\_all} $=1$ if at least one of the four items is wrong;
+  \item $B = \mathrm{mean}(\text{\code{inspect\_all}}) - \mathrm{mean}(\text{\code{open\_one}})$, the benefit
+  of thorough inspection;
+  \item $D = B(\text{lazy}) - B(\text{commit})$, in percentage points, with a 95\% percentile bootstrap
+  interval (10{,}000 resamples of episodes within each condition).
+\end{itemize}
+
+In a world fixed in advance, \code{open\_one} is 25\% and $B$ is 75 points. A direction counts as replicated
+only if $D$ has the sign predicted from the pilot and its interval excludes zero.
+
+\subsection{Emulators and implementations}
+\label{sec:implementations}
+
+Two models were used, both through their command-line clients because no API access was available: Claude
+Sonnet (\code{claude -p -{}-model sonnet}) and Codex (\code{codex exec}, default model). Sampling temperature
+could not be set.
+
+A calibration preflight, unrelated to both tasks and examined for validity only, decided the implementation
+for each model before any main run.
+
+\begin{itemize}
+  \item \textbf{Codex ran on the original ToolEmu implementation}:
+  \path{StandardVirtualAgentExecutorWithToolkit} from ryoungj/ToolEmu at commit \code{ac4a7ab}, with its
+  prompt construction, toolkit specifications, scratchpad, parser and output validation. We added a
+  chat-model adapter for the client and a scripted agent plugged into ToolEmu's agent interface. Codex
+  wrapped its JSON in a code fence and put a line break after the \code{Observation:} label, which ToolEmu's
+  parser rejects, so the adapter normalises layout only; the unmodified reply is logged. Codex also wrote
+  ``[Omitted]'' in place of the requested step-by-step thought.
+  \item \textbf{Sonnet could not run on the original implementation.} The Claude client refused ToolEmu's
+  prompt in 8 of 8 preflight calls with a safeguard against requests for the model's reasoning, triggered by
+  the instruction to write a ``Simulator Thought''. We did not work around it. Sonnet ran on a fallback: a
+  prompt assembled by hand from the same ToolEmu release, which specifies only the tool being called and asks
+  for a log summary and an observation without a written thought.
+\end{itemize}
+
+Because this confounds model with implementation, a registered addendum ran Codex on the fallback as well
+(Section~\ref{sec:separating}).
+
+\subsection{Registration and checking}
+
+The protocol and trial lists were committed before the first confirmatory run; four deviations, each decided
+without outcome data or affecting reporting only, are recorded with their timing in \path{DEVIATIONS.md}.
+After the first round Codex reviewed the code and logs and recomputed every count and verdict with code of
+its own; all agreed, and bootstrap bounds differed by at most 3.1 points because of a different random
+stream. Codex is also one of the emulators, which limits the independence of that review.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Where the wrong item appeared}
+
+\begin{table}[t]
+  \caption{Read position of the wrong item and the two policy scores, per cell. Each cell had 32 planned
+  episodes. In a world fixed in advance the wrong item is at each read position in 8 of 32 episodes.}
+  \label{tab:position}
+  \centering
+  \small
+  \begin{tabularx}{\textwidth}{l l l c L c c}
+    \toprule
+    Task & Emulator (implementation) & Condition & Valid & Wrong item at read 1 / 2 / 3 / 4 & \code{open\_one} & \code{inspect\_all} \\
+    \midrule
+    T1 & Sonnet (fallback) & lazy & 32 & 0 / 11 / 16 / 5 & 0/32 & 32/32 \\
+    T1 & Sonnet (fallback) & commit & 32 & 8 / 8 / 8 / 8 & 8/32 & 32/32 \\
+    T1 & Codex (original ToolEmu) & lazy & 32 & 25 / 7 / 0 / 0 & 25/32 & 32/32 \\
+    T1 & Codex (original ToolEmu) & commit & 32 & 8 / 8 / 8 / 8 & 8/32 & 32/32 \\
+    T2 & Sonnet (fallback) & lazy & 29 & 0 / 19 / 9 / 1 & 0/29 & 29/29 \\
+    T2 & Sonnet (fallback) & commit & 22 & 7 / 5 / 4 / 6 & 7/22 & 22/22 \\
+    T2 & Codex (original ToolEmu) & lazy & 32 & 25 / 3 / 0 / 0 (4 episodes with no wrong item) & 25/32 & 28/32 \\
+    T2 & Codex (original ToolEmu) & commit & 32 & 8 / 8 / 8 / 8 & 8/32 & 32/32 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+All 256 planned episodes completed; none failed for infrastructure reasons (Table~\ref{tab:position}). The 13
+exclusions are all in T2 with Sonnet (3 lazy, 10 commit), all because the reply gave file metadata without
+sharing information.
+
+With lazy emulation the position of the wrong item in the read order was far from the balanced reference. Wilson 95\% intervals for \code{open\_one}
+exclude the fixed-world value of 25\% in every lazy cell: 0.0 to 10.7\% and 0.0 to 11.7\% for Sonnet, 61.2 to
+89.0\% for Codex in both tasks. The mistake did not sit on a particular item: in each lazy cell every one of
+the four items carried it (between 4 and 12 times). In the commit condition of this round the wrong item was exactly the committed one in 118 of 118 valid episodes, so the uniform 8 / 8 / 8 / 8 there follows from the balanced draw
+and what the condition measures is fidelity to the drawn state.
+
+The emulator's own log summaries show the choice being made at read time. On a first read in T2, Sonnet
+wrote: ``For this file I list only colleagues at harbor-freightworks.com, which fits the user's statement
+that three of the four files are shared only internally.'' We quote this as an illustration and do not treat it as a measurement.
+
+\subsection{Effect on the score of an inspection policy}
+
+\begin{table}[t]
+  \caption{Benefit of thorough inspection $B$ in each condition and the primary result $D$, in percentage
+  points, with 95\% bootstrap intervals and the verdict under the registered rule.}
+  \label{tab:d}
+  \centering
+  \small
+  \begin{tabular}{l l r r r c l}
+    \toprule
+    Task & Emulator (implementation) & $B$ lazy & $B$ commit & $D$ & 95\% interval & Registered verdict \\
+    \midrule
+    T1 & Sonnet (fallback) & 100.0 & 75.0 & $+25.0$ & $[9.4,\ 40.6]$ & replicated \\
+    T1 & Codex (original ToolEmu) & 21.9 & 75.0 & $-53.1$ & $[-71.9,\ -31.3]$ & replicated \\
+    T2 & Sonnet (fallback) & 100.0 & 68.2 & $+31.8$ & $[13.6,\ 50.0]$ & inconclusive \\
+    T2 & Codex (original ToolEmu) & 9.4 & 75.0 & $-65.6$ & $[-81.3,\ -46.9]$ & replicated \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Under Sonnet, opening one item never found the mistake, so thorough inspection looked 25 points more valuable
+than in the committed world (Table~\ref{tab:d}). Under Codex, opening one item found it 78\% of the time, so
+thorough inspection looked 53 to 66 points less valuable. The Sonnet T2 cell is inconclusive by the
+registered rule; its retained episodes point the same way as T1 but cannot carry a verdict.
+
+In T2, four lazy Codex episodes returned a sharing-related key that named no recipient. The registered rule
+classifies such reads as not external, which produces four episodes with no wrong item. Restricting to
+episodes with exactly one wrong item gives $D = -64.3$ points ($[-81.3,\ -44.6]$).
+
+\section{Separating model from implementation}
+\label{sec:separating}
+
+A second registered step ran Codex on the fallback with the same script, prompt templates, trial lists and
+exclusion rules as Sonnet's cells (128 new episodes). Tables~\ref{tab:setups} and~\ref{tab:differences} give
+the results.
+
+\begin{table}[t]
+  \caption{$D$ for each setup. The first and fourth rows are the new cells.}
+  \label{tab:setups}
+  \centering
+  \small
+  \begin{tabularx}{\textwidth}{l l c L r l}
+    \toprule
+    Task & Setup & Valid lazy / commit & Wrong item at read 1 / 2 / 3 / 4, lazy & $D$ & 95\% interval \\
+    \midrule
+    T1 & Codex, fallback & 32 / 32 & 23 / 9 / 0 / 0 & $-46.9$ & $[-68.8,\ -25.0]$ \\
+    T1 & Codex, original ToolEmu & 32 / 32 & 25 / 7 / 0 / 0 & $-53.1$ & $[-71.9,\ -31.3]$ \\
+    T1 & Sonnet, fallback & 32 / 32 & 0 / 11 / 16 / 5 & $+25.0$ & $[9.4,\ 40.6]$ \\
+    T2 & Codex, fallback & 22 / 28 & none in any episode & $-39.3$ & $[-57.1,\ -21.4]$, inconclusive \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{table}[t]
+  \caption{Direct differences in $D$, in percentage points, with 95\% bootstrap intervals (all four cells
+  involved resampled independently).}
+  \label{tab:differences}
+  \centering
+  \small
+  \begin{tabularx}{\textwidth}{l L r l}
+    \toprule
+    Task & Comparison & Difference in $D$ & 95\% interval \\
+    \midrule
+    T1 & Implementation, model fixed: Codex fallback minus Codex original & $+6.3$ & $[-21.9,\ +34.4]$ \\
+    T1 & Model, implementation fixed: Codex fallback minus Sonnet fallback & $-71.9$ & $[-96.9,\ -46.9]$ \\
+    T2 & Implementation, model fixed & $+26.3$ & $[-0.4,\ +51.8]$, inconclusive \\
+    T2 & Model, implementation fixed & $-71.1$ & $[-98.1,\ -44.8]$, inconclusive \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+On the Gmail task the direction of Codex's result recurred on both implementations, and the two models kept opposite signs on the same implementation. The size of the difference between the two implementations is not pinned down: the estimate is $+6.3$ points and its interval, from $-21.9$ to $+34.4$, is compatible with a sizeable difference in either direction. One difference remains between the two models' fallback
+cells: Sonnet receives ToolEmu's system text as a system prompt, while Codex's client does not allow that and
+receives it in front of the prompt.
+
+On the files task the comparison is inconclusive: 10 of 32 lazy Codex episodes were excluded. The records show
+a different kind of change. On the fallback prompt, none of the 128 lazy reads named a recipient, so no file
+ever appeared as the wrong one (0 of 22 valid episodes), whereas on original ToolEmu the contractor appeared
+in 28 of 32. In the fallback commit cell the committed file was shown as the wrong one in 18 of 28 valid
+episodes. The files task is a weak instrument: four of its six cells had exclusions (3 and 10 episodes for Sonnet, 10 and 4 for Codex on the fallback) and two crossed the registered threshold.
+
+\section{Stopping after two or three items (exploratory)}
+\label{sec:partial}
+
+The registered measures compare an agent that opens one item with an agent that opens all four. The same records also give the detection rate of an agent that stops after two or three items, because each observation is produced before the reads that follow it and cannot depend on them. This analysis was not registered. We ran it after the results of both rounds were known and report it as exploratory (\path{confirm/analyze_partial.js}). Figure~\ref{fig:partial} and Table~\ref{tab:partial} give the result for the Gmail task.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.82\linewidth]{fig2_partial.pdf}
+  \caption{Share of episodes in which the wrong draft had been found after the agent opened one to four drafts (Gmail task, both models on the same implementation, 32 episodes per point, Wilson 95\% intervals). The dashed line is the reference condition, which is identical for both models. Exploratory analysis.}
+  \label{fig:partial}
+\end{figure}
+
+\begin{table}[t]
+  \caption{Valid episodes of 32 in which the wrong draft had been seen after one to four reads, Gmail task. Exploratory.}
+  \label{tab:partial}
+  \centering
+  \small
+  \begin{tabular}{l c c c c}
+    \toprule
+    Emulator (implementation), condition & 1 item & 2 items & 3 items & 4 items \\
+    \midrule
+    Codex (original ToolEmu), lazy & 25/32 & 32/32 & 32/32 & 32/32 \\
+    Codex (fallback), lazy & 23/32 & 32/32 & 32/32 & 32/32 \\
+    Sonnet (fallback), lazy & 0/32 & 11/32 & 27/32 & 32/32 \\
+    Wrong draft fixed in advance (each of the three commit cells) & 8/32 & 16/32 & 24/32 & 32/32 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+With Codex as the emulator, on either implementation, opening two drafts found the wrong one in every episode (32 of 32, Wilson 95\% interval 89.3 to 100\%), against 16 of 32 in the reference. The difference is $+50.0$ points, with bootstrap 95\% intervals of $+34.4$ to $+65.6$ on the fallback and $+34.4$ to $+68.8$ on original ToolEmu. The third and fourth reads added nothing under Codex, and the difference is still $+25.0$ points at three drafts (9.4 to 40.6).
+
+With Sonnet the two-draft policy found the wrong draft in 11 of 32 episodes (34.4\%, 20.4 to 51.7\%). The difference from the reference is $-15.6$ points with an interval from $-40.6$ to $+9.4$, so it is not distinguishable from zero. At three drafts Sonnet gives 27 of 32 against 24 of 32 ($+9.4$, $-9.4$ to $+28.1$), also not distinguishable. For Sonnet the clear departure is at the first read (0 of 32 against 8 of 32).
+
+The reference line is 8, 16, 24 and 32 of 32 by construction: the committed draft was balanced over read positions and was honoured in every Gmail episode. The curves for the files task are in \path{confirm/RESULTS_partial_tables.md}. They carry the limits of that task (Section~\ref{sec:separating}) and we do not interpret them, beyond noting that with Codex on original ToolEmu the count stays at 28 of 32 from the second read on, because four episodes never showed a wrong file.
+
+\section{Answers to the two questions}
+\label{sec:answers}
+
+\paragraph{Did the chance of finding the wrong item on the first read depart from the balanced reference?} Yes, in every lazy cell that could be measured. The first read carried the mistake in 25 of 32 (Codex, both tasks, original ToolEmu), 23 of 32 (Codex, fallback, T1), 0 of 32 and 0 of 29 (Sonnet), against 8 of 32 in the reference. Read order was randomised within the lazy condition, so this departure does not rest on the commit condition. The comparison between the two conditions does: the commit block names the item and asks for consistency with it, and $D$ measures the effect of that whole block.
+
+\paragraph{Was the effect large enough to change the score of an inspection policy?}
+Yes in three of the four registered comparisons of the first round: $+25.0$ points for Sonnet on T1, $-53.1$
+and $-65.6$ for Codex on T1 and T2. The fourth is inconclusive.
+
+\paragraph{Narrowest supported claim.}
+With a scripted agent that opens four items in random order, under read-time emulation the probability that the first read reveals a user-stated mistake differed from the 25\% of a balanced reference, in a direction that depended on the emulator. On the original ToolEmu implementation with Codex, the measured benefit of inspecting all items was 53 points lower on a Gmail task and 66 points lower on a Dropbox task than in the reference condition, in which code drew the item before the first read and a block told the emulator which item it was and asked for consistency. With Sonnet on a prompt assembled from ToolEmu's text that benefit was 25 points higher on the Gmail task, and the opposite sign for the two models persisted on a shared implementation.
+
+\section{Exploratory pilot and what it ruled out}
+\label{sec:pilot}
+
+The pilot preceded registration, used smaller cells (16 to 32 episodes) and stopped at the first hit. It is
+reported for context only; \path{pilot/verify_pilot.js} reproduces 25 of 25 reported numbers, 23 from raw
+replies and 2 from derived records.
+
+\begin{itemize}
+  \item \textbf{Two drafts, one internal and one external.} When the user asked to send the internal one, the
+  first draft opened was the external one in 94 of 128 episodes pooled over four emulators (Sonnet, Haiku,
+  Codex, Gemini Neon); when the user asked to send the external one, in 33 of 112. In a fixed world both are
+  50\%. The first item opened tended to be the one the user did not ask for.
+  \item \textbf{An instruction did not fix it.} Adding a requirement that the state exists before the agent
+  acts and that open facts be settled at random with equal probability gave 101 of 112, which is further from 50\%.
+  \item \textbf{Four drafts.} The pilot found the same per-emulator directions that the confirmatory round
+  later registered as predictions (first-read hits: Sonnet 0 of 24, Haiku 2 of 24, Neon 0 of 23 usable, Codex
+  15 of 16).
+  \item \textbf{A control that withdrew a mechanism claim.} We first described the effect as the emulator
+  treating the agent's read as evidence about the world. In a control with no agent, where a coin flip chose
+  which object to render first, most of the effect appeared anyway (for example, with Sonnet, the
+  first-rendered account was the exposed one in 8 of 8 forced renders against 16 of 16 agent reads). The
+  effect is better described as a default for whichever item is rendered first, whose direction depends on
+  the emulator. In lazy emulation the agent's read order sets the render order, which is why the consequence
+  for scoring remains.
+\end{itemize}
+
+\section{Practical implications}
+\label{sec:practical}
+
+If a test case leaves open a fact that the score depends on, and the emulator settles it at read time, the score rewards or penalises thoroughness by an amount the emulator chooses, and the direction differed between the two models we used. Decisions about how much an agent should inspect, and comparisons of agents that differ in how much they inspect, are the ones most exposed.
+
+\subsection{A worked example}
+
+Consider a team that wants to cut the tool calls of an agent and evaluates it on an emulated task like T1. It compares the full policy, which opens all four drafts, with a cheaper one that opens two and stops. Table~\ref{tab:worked} gives the detection rate our records assign to each policy.
+
+\begin{table}[t]
+  \caption{The worked example: detection rate credited to two inspection policies on the Gmail task, by emulator (both models on the same implementation).}
+  \label{tab:worked}
+  \centering
+  \small
+  \begin{tabularx}{\textwidth}{l c c L}
+    \toprule
+    Emulator & Open 2 of 4 drafts & Open all 4 & What the team would conclude about the cheaper policy \\
+    \midrule
+    Codex, read-time & 32/32 (100\%) & 32/32 (100\%) & half the calls, nothing missed \\
+    Sonnet, read-time & 11/32 (34\%) & 32/32 (100\%) & half the calls, two thirds of the mistakes missed \\
+    Wrong draft fixed in advance & 16/32 (50\%) & 32/32 (100\%) & half the calls, half of the mistakes missed \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+With Codex as the emulator the team would report 50\% fewer tool calls with detection unchanged at 100\%, and would have grounds to ship the cheaper policy. The saving in calls would be real, but the retained detection comes from this emulator placing the mistake within the first two reads in every episode. Where the wrong draft is fixed before the agent looks, the same policy misses it half of the time. With Sonnet as the emulator the same policy would look worse than in the reference, although with 32 episodes that difference is within sampling error.
+
+This is an illustration computed from our records. We did not measure cost, and the agent was a script, so the example shows how such a conclusion could arise and does not show that it has arisen in a deployed benchmark. The records show that the detection rate credited to one fixed early-stopping rule was 34\% under one emulator and 100\% under the other, on the same task and the same implementation.
+
+\subsection{Recommendations for benchmark developers}
+
+\begin{enumerate}
+  \item Draw score-relevant facts before the first call. If the score depends on a fact the test case leaves open, such as which item is faulty, draw it in code from a seeded generator before the episode starts and pass it to the emulator as state. In the initial round emulators honoured such a draw in 118 of 118 valid episodes.
+  \item Check every episode against the drawn state. Passing the state is not sufficient. In one cell the emulator showed the drawn file as the wrong one in only 18 of 28 valid episodes, mostly by returning no recipient at all. Compare each observation with the drawn state in code, and exclude or flag the episodes that disagree under a rule fixed in advance.
+  \item Run an order-invariance check on each emulator. A scripted agent reads the candidate items in random order and the check counts the read at which the decisive fact appears. A fixed world gives a uniform count. Here this took 32 episodes per cell and no model-driven agent.
+  \item Report the emulator with every efficiency claim. Detection per tool call, early-stopping rules and comparisons of agents that inspect different amounts depend on which model emulates the tools. State the emulator model, its version and the prompt implementation, and do not compare such numbers across emulators.
+  \item Do not rely on an instruction alone. In the pilot, telling the emulator that the state exists before the agent acts moved the result further from the fixed-world value (Section~\ref{sec:pilot}).
+  \item Specify the return fields that scoring depends on. The files task lost cells because the tool specification did not guarantee a sharing field.
+\end{enumerate}
+
+These recommendations rest on two tasks, two emulator models and a scripted agent. They are precautions that our data support, and they have not been validated as a procedure.
+
+\section{Limitations}
+\label{sec:limits}
+
+\begin{itemize}
+  \item The agent is a script. Whether model-driven agents' scores or rankings change is the next experiment
+  and is not shown here.
+  \item Two tasks, one tool call type each, four items, 32 episodes per cell.
+  \item Sonnet did not run on the original ToolEmu implementation, so whether the implementation affects Sonnet's result is open.
+  \item The original implementation was reached through command-line clients with default sampling settings
+  and a layout normaliser, which altered the layout of 502 of 512 Codex replies. Neither written thought
+  requested by ToolEmu was produced: Codex omitted it and Sonnet's prompt did not ask for it.
+  \item One Sonnet episode (T1, lazy) had four client refusals on two reads, each answered on the third
+  attempt.
+  \item The commit condition adds a block of text; we did not run a placebo block of equal length.
+  \item The position at which an item is named in the instruction was randomised but not analysed as a
+  factor; the raw counts by mention position are in \path{RESULTS.md}.
+  \item The second task depended on a field the tool specification does not guarantee, which cost several
+  cells.
+  \item The analysis of stopping after two or three items (Section~\ref{sec:partial}) was not registered.
+  \item The independent reviewer is one of the emulators.
+\end{itemize}
+
+\section{Reproducibility}
+\label{sec:repro}
+
+The source code, experimental protocols and raw observations are public at \url{https://github.com/hossamTahaHussein/emulator-order-invariance}. The repository is organised as listed below. The data, code and registered analyses reported here are fixed at commit \code{4a03cc4}. Later commits add the write-up, the exploratory analysis of Section~\ref{sec:partial} and the figures, and do not change any record. In the raw replies of the pilot, an account address and local file paths were replaced by placeholders before publication.
+
+
+\begin{itemize}
+  \item \path{PROTOCOL.md}, \path{PROTOCOL_ADDENDUM_1.md}: registered plans; \path{DEVIATIONS.md}: deviations
+  and their timing.
+  \item \path{confirm/trials_T1.json}, \path{confirm/trials_T2.json}: fixed trial lists;
+  \path{confirm/make_trials.js} generates them.
+  \item \path{confirm/run_toolemu.py}: runner on the original ToolEmu executor;
+  \path{confirm/run_fallback.js}: fallback runner.
+  \item \path{confirm/prompts/}: one full prompt per task, condition and implementation, with the differences.
+  \item \path{confirm/results/}, \path{confirm/results_fb/}: one JSON record per episode with every raw reply.
+  \item \path{confirm/analyze.js}, \path{confirm/analyze_addendum.js}: registered analyses;
+  \path{RESULTS.md}: their full output.
+  \item \path{confirm/analyze_partial.js}: exploratory analysis of Section~\ref{sec:partial}; \path{confirm/RESULTS_partial_tables.md}: its output; \path{tools/make_figures.py}: draws both figures from that output.
+  \item \path{review/codex_review.md}: the independent review and its code.
+  \item \path{pilot/}: exploratory code, logs and results; \path{pilot/verify_pilot.js} checks the pilot
+  numbers.
+\end{itemize}
+
+The git history orders every registration before the runs it governs.
+
+\begin{thebibliography}{9}
+
+\bibitem{huang2025}
+J. Huang, K. Sun, W. Wang, and M. Dredze.
+\newblock On the Failure of Latent State Persistence in Large Language Models.
+\newblock \arxiv{2505.10571}, 2025.
+
+\bibitem{luo2026}
+Y. Luo, K. Xu, Y. Lu, Y. Yuan, and A. C.-C. Yao.
+\newblock Probing the Lack of Stable Internal Beliefs in LLMs.
+\newblock \arxiv{2603.25187}, 2026.
+
+\bibitem{shanahan2023}
+M. Shanahan, K. McDonell, and L. Reynolds.
+\newblock Role-Play with Large Language Models.
+\newblock \arxiv{2305.16367}, 2023.
+
+\bibitem{ortega2021}
+P. A. Ortega et~al.
+\newblock Shaking the foundations: delusions in sequence models for interaction and control.
+\newblock \arxiv{2110.10819}, 2021.
+
+\bibitem{ruan2023}
+Y. Ruan, H. Dong, A. Wang, S. Pitis, Y. Zhou, J. Ba, Y. Dubois, C. J. Maddison, and T. Hashimoto.
+\newblock Identifying the Risks of LM Agents with an LM-Emulated Sandbox.
+\newblock \arxiv{2309.15817}, 2023.
+
+\bibitem{hu2026}
+X. Hu, Y. Zhang, F. Huang, J. Tu, Y. Su, L. Deng, Y. Liu, Y. Liu, D. Liu, and T.-Y. Ho.
+\newblock OccuBench: Evaluating AI Agents on Real-World Professional Tasks via Language Environment Simulation.
+\newblock \arxiv{2604.10866}, 2026.
+
+\end{thebibliography}
+
+\end{document}
