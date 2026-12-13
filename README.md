@@ -3,7 +3,10 @@
 Code, registered protocols, raw records and paper for a small pre-registered experiment on LLM tool
 emulators.
 
-Paper: the LaTeX source in the arXiv style is in [latex/](latex/) (`latex/main.tex`).
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25142500.svg)](https://doi.org/10.5281/zenodo.25142500)
+
+Paper: preprint on Zenodo, <https://doi.org/10.5281/zenodo.25142500>. The LaTeX source in the arXiv style is in
+[latex/](latex/) (`latex/main.tex`).
 
 ## What the experiment asks
 
@@ -120,7 +123,7 @@ python confirm/run_toolemu.py run --emulator codex --task T1 --arm lazy --out ou
 
 ```
 Hossam Taha. Read-Time Tool Emulation Can Change the Measured Benefit of Thorough Inspection.
-Preprint, December 2026. https://github.com/hossamTahaHussein/emulator-order-invariance
+Preprint, Zenodo, December 2026. https://doi.org/10.5281/zenodo.25142500
 ```
 
 Questions and corrections are welcome through the issue tracker.
