@@ -5,8 +5,7 @@ emulators.
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25142500.svg)](https://doi.org/10.5281/zenodo.25142500)
 
-Paper: preprint on Zenodo, <https://doi.org/10.5281/zenodo.25142500>. The LaTeX source in the arXiv style is in
-[latex/](latex/) (`latex/main.tex`).
+Paper: preprint on Zenodo, <https://doi.org/10.5281/zenodo.25142500>.
 
 ## What the experiment asks
 
@@ -65,7 +64,6 @@ All tables are in [RESULTS.md](RESULTS.md).
 | `review/` | Independent review by Codex and the prompt it was given |
 | `pilot/` | Exploratory pilot: code, logs, results; `pilot/verify_pilot.js` checks its numbers |
 | `figures/`, `tools/` | Figures and the scripts that draw them |
-| `latex/` | LaTeX source of the paper in the arXiv style |
 
 ## Reproducing the numbers
 
@@ -82,7 +80,6 @@ The output should match `confirm/RESULTS_tables.md`, `confirm/RESULTS_addendum_t
 `confirm/RESULTS_partial_tables.md` and `pilot/verify_pilot_output.txt`.
 
 The figures are drawn from the analysis output with `python tools/make_figures.py` (Python 3, no packages).
-The paper is compiled from `latex/main.tex`, with `arxiv.sty` and the two figure files beside it.
 
 ## Running the experiment again
 
